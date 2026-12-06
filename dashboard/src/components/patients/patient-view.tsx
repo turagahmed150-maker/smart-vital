@@ -12,7 +12,6 @@ import { ReadingLog } from "@/components/charts/reading-log";
 import { TrendsTile } from "@/components/charts/trends-tile";
 import { AlertsTile } from "@/components/alerts/alerts-tile";
 import { SimulateButton } from "@/components/patients/simulate-button";
-import { SectionLabel } from "@/components/ui/section-label";
 import { ThresholdDialog } from "@/components/thresholds/threshold-dialog";
 import { Tile } from "@/components/ui/tile";
 import { ReadingStatusTile } from "@/components/vitals/reading-status-tile";
@@ -89,8 +88,7 @@ export function PatientView({ patientId }: { patientId: string }) {
         <div className="flex flex-wrap items-start gap-4">
           <Avatar name={patient.name} size="lg" />
           <div className="min-w-0 flex-1">
-            <SectionLabel index="02">Patient</SectionLabel>
-            <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-balance text-ink">
+            <h1 className="text-3xl font-semibold tracking-[-0.02em] text-balance text-ink">
               {patient.name}
             </h1>
             <p className="mt-0.5 text-sm text-ink-muted">
@@ -110,7 +108,7 @@ export function PatientView({ patientId }: { patientId: string }) {
         </div>
         <dl className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
-            <dt className="text-xs font-medium tracking-wide text-ink-subtle uppercase">
+            <dt className="text-xs font-medium text-ink-subtle">
               Chronic conditions
             </dt>
             <dd className="mt-2">
@@ -118,7 +116,7 @@ export function PatientView({ patientId }: { patientId: string }) {
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium tracking-wide text-ink-subtle uppercase">
+            <dt className="text-xs font-medium text-ink-subtle">
               Assigned clinician
             </dt>
             <dd className="mt-2 text-sm text-ink">
@@ -129,7 +127,7 @@ export function PatientView({ patientId }: { patientId: string }) {
             </dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-xs font-medium tracking-wide text-ink-subtle uppercase">
+            <dt className="text-xs font-medium text-ink-subtle">
               Monitored vitals
             </dt>
             <dd className="mt-2">

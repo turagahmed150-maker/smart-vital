@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Info } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -15,7 +15,6 @@ import { BACK, FORWARD } from "@/components/page-transition";
 import { Avatar } from "@/components/patients/patient-bits";
 import { Brand } from "@/components/shell/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { SectionLabel } from "@/components/ui/section-label";
 import { Button, button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -71,12 +70,11 @@ export function LoginScreen() {
 
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-      <section className="relative hidden flex-col justify-between overflow-hidden glass-panel border-r border-line p-10 lg:flex">
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-surface border-r border-line p-10 lg:flex">
         <Brand />
         <div>
           <EcgLine className="w-full max-w-xl" />
-          <SectionLabel index="00" className="mt-10">Clinician access</SectionLabel>
-          <h2 className="mt-5 max-w-lg text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-ink">
+          <h2 className="mt-10 max-w-lg text-4xl leading-[1.05] font-semibold tracking-[-0.02em] text-balance text-ink">
             Remote monitoring for the patients in your care.
           </h2>
           <ol className="mt-8 border-t border-line">
@@ -92,7 +90,7 @@ export function LoginScreen() {
           </ol>
         </div>
         <p className="flex items-center gap-2 text-xs text-ink-subtle">
-          <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+          <Info className="size-4 shrink-0" aria-hidden="true" />
           Prototype. Simulated data only: no real patient data is used.
         </p>
       </section>
@@ -111,7 +109,7 @@ export function LoginScreen() {
               <span aria-hidden="true" className="arrow-nudge arrow-nudge-back">←</span>
               Back to Smart Vitals
             </Link>
-            <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink">
+            <h1 className="text-4xl font-semibold tracking-[-0.02em] text-ink">
               Sign in
             </h1>
             <p className="mt-1 text-sm text-ink-muted">
@@ -182,7 +180,7 @@ export function LoginScreen() {
             </Button>
           </form>
           <div className="tile-enter mt-10" style={enter(2)}>
-            <h2 className="text-xs font-medium tracking-wide text-ink-subtle uppercase">
+            <h2 className="text-sm font-medium text-ink">
               Demo accounts
             </h2>
             <ul className="mt-3 space-y-2">
@@ -196,9 +194,9 @@ export function LoginScreen() {
                       setError(null);
                     }}
                     className={cn(
-                      "flex w-full cursor-pointer items-center gap-3 rounded-xl border border-line bg-glass p-2.5 text-left backdrop-blur-md",
+                      "flex w-full items-center gap-3 rounded-xl border border-line bg-surface p-2.5 text-left",
                       "transition-[transform,translate,scale,border-color,background-color] duration-150 ease-out-strong",
-                      "hover:border-accent/40 hover:bg-surface/80 active:scale-[0.98]",
+                      "hover:border-line-control hover:bg-inset active:scale-[0.98]",
                       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                     )}
                   >

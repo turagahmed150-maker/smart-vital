@@ -4,20 +4,20 @@ import { cn } from "@/lib/cn";
 
 export const button = cva(
   [
-    "inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2",
+    "inline-flex shrink-0 select-none items-center justify-center gap-2",
     "rounded-xl text-sm font-medium whitespace-nowrap",
-    "transition-[transform,translate,scale,background-color,border-color,color,filter] duration-150 ease-out-strong",
-    "active:scale-[0.97]",
+    "transition-[transform,translate,scale,background-color,border-color,color,opacity] duration-150 ease-out-strong",
+    "not-disabled:active:scale-[0.97]",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-    "disabled:pointer-events-none disabled:opacity-50",
+    "disabled:opacity-50",
   ],
   {
     variants: {
       intent: {
-        primary: "bg-brand glow-brand hover:brightness-110",
+        primary: "bg-brand not-disabled:hover:opacity-90",
         secondary:
-          "border border-line-strong bg-surface/60 text-ink hover:bg-surface",
-        ghost: "text-ink-muted hover:bg-inset hover:text-ink",
+          "border border-line-strong bg-surface/60 text-ink not-disabled:hover:bg-surface",
+        ghost: "text-ink-muted not-disabled:hover:bg-inset not-disabled:hover:text-ink",
       },
       size: {
         sm: "h-9 px-3",

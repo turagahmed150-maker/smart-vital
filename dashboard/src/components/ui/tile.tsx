@@ -3,14 +3,14 @@ import { cn } from "@/lib/cn";
 
 type TileProps = HTMLAttributes<HTMLElement> & {
   index?: number;
-  glass?: boolean;
+  filled?: boolean;
 };
 
-export function Tile({ index = 0, glass = true, className, style, ...props }: TileProps) {
+export function Tile({ index = 0, filled = true, className, style, ...props }: TileProps) {
   return (
     <section
       className={cn(
-        glass && "glass",
+        filled && "bg-surface",
         "tile-enter rounded-tile border border-line p-5",
         className,
       )}
@@ -31,7 +31,7 @@ export function TileHeader({
 }) {
   return (
     <header className={cn("flex items-baseline justify-between gap-3", className)}>
-      <h2 className="font-mono text-[11px] tracking-[0.16em] text-ink-muted uppercase">{title}</h2>
+      <h2 className="text-sm font-medium text-ink">{title}</h2>
       {hint ? <p className="text-xs text-ink-subtle">{hint}</p> : null}
     </header>
   );

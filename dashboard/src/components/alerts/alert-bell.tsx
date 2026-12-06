@@ -39,7 +39,7 @@ export function AlertBell() {
         <Popover.Positioner align="end" sideOffset={8} className="z-50">
           <Popover.Popup
             className={cn(
-              "w-[min(400px,calc(100vw-2rem))] glass-pop rounded-2xl border border-line p-3 outline-none",
+              "w-[min(400px,calc(100vw-2rem))] pop-surface rounded-2xl border border-line p-3 outline-none",
               "origin-(--transform-origin) transition-[transform,translate,scale,opacity] duration-150 ease-out-strong",
               "data-[starting-style]:scale-95 data-[starting-style]:opacity-0",
               "data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:duration-100",

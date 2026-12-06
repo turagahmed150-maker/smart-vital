@@ -37,7 +37,7 @@ export function UserMenu() {
         <Menu.Positioner align="end" sideOffset={8} className="z-50">
           <Menu.Popup
             className={cn(
-              "glass-pop min-w-64 rounded-2xl border border-line p-1.5 outline-none",
+              "pop-surface min-w-64 rounded-2xl border border-line p-1.5 outline-none",
               "origin-(--transform-origin) transition-[transform,translate,scale,opacity] duration-150 ease-out-strong",
               "data-[starting-style]:scale-95 data-[starting-style]:opacity-0",
               "data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:duration-100",

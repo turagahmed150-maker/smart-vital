@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 function BrandMark({ compact }: { compact: boolean }) {
   return (
     <>
-      <span className="flex size-9 shrink-0 items-center justify-center bg-brand glow-brand rounded-xl">
+      <span className="flex size-9 shrink-0 items-center justify-center bg-brand rounded-xl">
         <svg
           viewBox="0 0 24 24"
           className="size-5"

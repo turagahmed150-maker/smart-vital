@@ -83,7 +83,7 @@ export function ThresholdDialog({ patient }: { patient: Patient }) {
         <Dialog.Popup
           className={cn(
             "fixed top-1/2 left-1/2 z-50 flex max-h-[88dvh] w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col",
-            "glass-pop rounded-2xl border border-line outline-none",
+            "pop-surface rounded-2xl border border-line outline-none",
             "transition-[transform,translate,scale,opacity] duration-200 ease-out-strong",
             "data-[starting-style]:scale-95 data-[starting-style]:opacity-0",
             "data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:duration-150",

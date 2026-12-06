@@ -22,8 +22,8 @@ const ICONS: Record<ScoredVitalKey, ComponentType<SVGProps<SVGSVGElement>>> = {
 
 export const statusSurface: Record<Status, string> = {
   normal: "",
-  warning: "tile-glow-warning border-warning-line bg-warning-soft",
-  critical: "tile-glow-critical critical-ring border-critical-line bg-critical-soft",
+  warning: "border-warning-line tone-warning",
+  critical: "tile-glow-critical critical-ring border-critical-line tone-critical",
 };
 
 const SPARK_POINTS = 30;
@@ -59,7 +59,7 @@ export function VitalTile({
 
   if (!monitored) {
     return (
-      <Tile index={index} glass={false} className={cn("flex flex-col border-dashed border-line-strong", className)}>
+      <Tile index={index} filled={false} className={cn("flex flex-col border-dashed border-line-strong", className)}>
         {header(null)}
         <p className="mt-6 text-2xl font-medium text-ink-subtle">Not monitored</p>
         <p className="mt-2 text-sm text-ink-muted">

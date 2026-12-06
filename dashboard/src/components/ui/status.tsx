@@ -57,9 +57,9 @@ const badge = cva(
   {
     variants: {
       status: {
-        normal: "glow-normal border-normal-line bg-normal-soft text-normal",
-        warning: "glow-warning border-warning-line bg-warning-soft text-warning",
-        critical: "glow-critical border-critical-line bg-critical-soft text-critical",
+        normal: "border-normal-line bg-normal-soft text-normal",
+        warning: "border-warning-line bg-warning-soft text-warning",
+        critical: "border-critical-line bg-critical-soft text-critical",
       },
     },
   },

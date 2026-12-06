@@ -81,18 +81,31 @@ function Th({ children, className }: { children: ReactNode; className?: string }
   );
 }
 
+function NoValue({ label = "no reading" }: { label?: string }) {
+  return (
+    <>
+      <span aria-hidden="true">--</span>
+      <span className="sr-only">{label}</span>
+    </>
+  );
+}
+
 function ValueCell({ entry, vital }: { entry: HistoryEntry; vital: ScoredVitalKey }) {
   const value = entry.reading[vital];
   const display = VITAL_DISPLAY[vital];
   if (value === null) {
-    return <td className="px-3 py-2 text-right text-ink-subtle">—</td>;
+    return (
+      <td className="px-3 py-2 text-right text-ink-subtle">
+        <NoValue />
+      </td>
+    );
   }
   const status = entry.scores[vital] ?? "normal";
   return (
     <td className={cn("numeric px-3 py-2 text-right whitespace-nowrap text-ink", cellTone[status])}>
       {formatValue(value, display.decimals)}
       {vital === "systolicBp" ? (
-        <span className="text-ink-muted">/{entry.reading.diastolicBp ?? "—"}</span>
+        <span className="text-ink-muted">/{entry.reading.diastolicBp ?? <NoValue />}</span>
       ) : null}
     </td>
   );
@@ -176,7 +189,7 @@ export function ReadingLog({
                   </td>
                   {USES_API ? (
                     <td className="numeric px-3 py-2 text-right whitespace-nowrap text-ink-muted">
-                      {entry.probabilities ? formatPercent(entry.probabilities.critical) : "—"}
+                      {entry.probabilities ? formatPercent(entry.probabilities.critical) : <NoValue label="no model result" />}
                     </td>
                   ) : null}
                   <td className="min-w-48 px-3 py-2 text-xs text-ink-muted">

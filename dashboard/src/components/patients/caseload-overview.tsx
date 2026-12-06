@@ -8,10 +8,8 @@ import {
   RiskBars,
 } from "@/components/patients/patient-bits";
 import { MetricNumber } from "@/components/ui/metric-number";
-import { SectionLabel } from "@/components/ui/section-label";
 import { StatusBadge, StatusDot } from "@/components/ui/status";
 import { Tile } from "@/components/ui/tile";
-import { Tilt } from "@/components/ui/tilt";
 import { useCaseload } from "@/hooks/use-caseload";
 import { useFeedClock } from "@/hooks/use-now";
 import { usePatientFeed } from "@/hooks/use-patient-feed";
@@ -41,10 +39,9 @@ function Stat({
     <Tile
       index={index}
       className={cn(
-        "transition-[background-color,border-color] duration-300 ease-out",
-        "transition-[background-color,border-color,box-shadow]",
-        active && tone === "critical" && "tile-glow-critical critical-ring border-critical-line bg-critical-soft",
-        active && tone === "warning" && "tile-glow-warning border-warning-line bg-warning-soft",
+        "transition-[background-color,border-color,box-shadow] duration-300 ease-out",
+        active && tone === "critical" && "tile-glow-critical critical-ring border-critical-line tone-critical",
+        active && tone === "warning" && "border-warning-line tone-warning",
         className,
       )}
     >
@@ -84,11 +81,14 @@ function useCaseloadNow(patients: Patient[]) {
 function MiniVital({ label, value }: { label: string; value: string | null }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-medium tracking-wide text-ink-subtle uppercase">
-        {label}
-      </dt>
-      <dd className="numeric mt-0.5 truncate text-sm font-medium text-ink">
-        {value ?? "—"}
+      <dt className="text-xs font-medium text-ink-subtle">{label}</dt>
+      <dd className="numeric mt-0.5 truncate font-mono text-sm font-medium text-ink">
+        {value ?? (
+          <>
+            <span aria-hidden="true">--</span>
+            <span className="sr-only">no reading</span>
+          </>
+        )}
       </dd>
     </div>
   );
@@ -112,7 +112,7 @@ function PatientLive({ patientId }: { patientId: string }) {
         <MiniVital label="SpO2" value={spo2 == null ? null : `${formatValue(spo2, 1)}%`} />
         <MiniVital
           label="BP"
-          value={systolic == null ? null : `${systolic}/${diastolic ?? "—"}`}
+          value={systolic == null ? null : `${systolic}/${diastolic ?? "--"}`}
         />
       </dl>
       {latest ? (
@@ -133,42 +133,40 @@ function useCardTone(patientId: string): string {
   if (!paused && (health === "delayed" || health === "offline")) return "";
   const status = feed?.classification?.status;
   if (status === "critical") return "tile-glow-critical critical-ring border-critical-line";
-  if (status === "warning") return "tile-glow-warning border-warning-line";
-  return "";
+  if (status === "warning") return "border-warning-line";
+  return "border-line hover:border-line-control";
 }
 
 function PatientCard({ patient, index }: { patient: Patient; index: number }) {
   const tone = useCardTone(patient.id);
   return (
-    <Tilt>
-      <Link
-        href={`/patients/${patient.id}`}
-        style={{ "--i": Math.min(index, 8) } as CSSProperties}
-        className={cn(
-          "glass tile-enter flex h-full flex-col gap-4 rounded-tile border border-line p-4 hover:-translate-y-0.5 hover:shadow-pop",
-          "transition-[transform,translate,scale,border-color,box-shadow] duration-150 ease-out-strong",
-          "hover:border-accent/40 active:scale-[0.98]",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-          tone,
-        )}
-      >
-        <div className="flex items-center gap-3">
-          <Avatar name={patient.name} />
-          <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-sm font-medium text-ink">
-              {patient.name}
-            </p>
-            <p className="text-xs text-ink-subtle">
-              <span className="font-mono">{patient.id}</span> · {patient.age}{" "}
-              years
-            </p>
-          </div>
-          <RiskBars level={patient.riskLevel} />
+    <Link
+      href={`/patients/${patient.id}`}
+      style={{ "--i": Math.min(index, 8) } as CSSProperties}
+      className={cn(
+        "tile-enter flex h-full flex-col gap-4 rounded-tile border bg-surface p-4",
+        "transition-[scale,border-color,box-shadow] duration-150 ease-out-strong",
+        "hover:shadow-tile active:scale-[0.99]",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+        tone,
+      )}
+    >
+      <div className="flex items-center gap-3">
+        <Avatar name={patient.name} />
+        <div className="min-w-0 flex-1 leading-tight">
+          <p className="truncate text-sm font-medium text-ink">
+            {patient.name}
+          </p>
+          <p className="text-xs text-ink-subtle">
+            <span className="font-mono">{patient.id}</span> · {patient.age}{" "}
+            years
+          </p>
         </div>
-        <ConditionChips conditions={patient.conditions} />
-        <PatientLive patientId={patient.id} />
-      </Link>
-    </Tilt>
+        <RiskBars level={patient.riskLevel} />
+      </div>
+      <ConditionChips conditions={patient.conditions} />
+      <PatientLive patientId={patient.id} />
+    </Link>
   );
 }
 
@@ -180,8 +178,7 @@ export function CaseloadOverview() {
   return (
     <div className="space-y-8">
       <header className="tile-enter">
-        <SectionLabel index="01">Caseload</SectionLabel>
-        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">
+        <h1 className="text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
           Your patients
         </h1>
         <p className="mt-3 max-w-xl text-base text-ink-muted">

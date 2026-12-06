@@ -11,7 +11,7 @@ function Notice({ text, tone, onClose }: { text: string; tone: Tone; onClose: ()
   return (
     <div
       role={tone === "done" ? "status" : "alert"}
-      className="flex w-[min(380px,calc(100vw-2rem))] items-center gap-3 glass-pop rounded-2xl border border-line px-4 py-3 text-sm text-ink"
+      className="flex w-[min(380px,calc(100vw-2rem))] items-center gap-3 pop-surface rounded-2xl border border-line px-4 py-3 text-sm text-ink"
     >
       <Icon
         className={cn("size-4 shrink-0", tone === "done" ? "text-accent" : "text-critical")}

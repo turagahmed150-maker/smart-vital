@@ -115,7 +115,7 @@ src/
 │   ├── patients/        overview and patient page
 │   ├── shell/           sidebar, top bar
 │   ├── thresholds/      threshold dialog and sliders
-│   ├── ui/              button, tile, status badge, text field, tilt
+│   ├── ui/              button, tile, status badge, text field
 │   └── vitals/          vital tiles, sparkline, feed indicator
 ├── hooks/               shared React hooks
 ├── lib/
@@ -127,6 +127,10 @@ src/
 
 The logic that decides anything clinical (scoring, validation, alert episodes, threshold edits) lives in `lib/vitals/` as pure functions with no React in them, so it is tested directly.
 
+## Design
+
+The design direction and the reason for each visual choice are in [`DESIGN.md`](DESIGN.md).
+
 ## Libraries
 
 | Library | Used for |
@@ -134,9 +138,9 @@ The logic that decides anything clinical (scoring, validation, alert episodes, t
 | Next.js 16, React 19, TypeScript | Application framework |
 | Tailwind CSS 4 | Styling, with colour tokens for light and dark themes |
 | Base UI | Accessible dialog, sliders, menu and popover |
-| Motion | Layout animation, card tilt, list transitions |
+| Motion | Layout animation, list transitions, the landing page's scroll story |
 | Sonner | Alert toasts |
-| NumberFlow | Animated vital-sign numbers |
+| NumberFlow | The animated count on the alert bell |
 | Recharts | History charts |
 | Liveline | Live streaming chart |
 | three.js, React Three Fiber | 3D heartbeat scene on the landing page |
@@ -146,8 +150,11 @@ The logic that decides anything clinical (scoring, validation, alert episodes, t
 ## Accessibility
 
 - Status is always given by an icon and a word as well as colour.
-- Text contrast is at least 4.5:1, and status markers and input borders at least 3:1, in both themes. This is checked at the worst point of the gradient background, through the frosted glass.
-- With "reduce transparency" switched on, or in a browser without backdrop blur, glass surfaces become solid.
+- Text contrast is at least 4.5:1, and status markers and input borders at least 3:1, in both themes, checked against the solid tile and canvas colours.
+- The typeface, Atkinson Hyperlegible, was designed for low-vision readers and keeps 0/O and 1/l/I distinct.
+- Only the top bar is frosted. With "reduce transparency" switched on, or in a browser without backdrop blur, it becomes solid.
+- Disabled buttons show a "not allowed" cursor. A missing value shows `--` and is read out as "no reading".
+- Nothing moves forever: a Critical tile pulses three times then holds a steady ring, the sign-in ECG draws once, and the landing scene stops 5 seconds after the last scroll.
 - Everything works by keyboard: a skip link, arrow keys on sliders and selectors, focus kept inside the dialog and returned on close.
 - With "reduce motion" switched on in the operating system, movement is removed and only fades remain.
 - Animated headings on the landing page also exist as plain text for screen readers.

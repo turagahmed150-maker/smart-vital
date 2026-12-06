@@ -31,12 +31,10 @@ export function AlertToastCard({
   return (
     <div
       role="alert"
-      className="relative w-[min(360px,calc(100vw-2rem))] overflow-hidden glass-pop glow-critical rounded-2xl border border-critical-line py-3 pr-3 pl-4"
+      className="relative w-[min(360px,calc(100vw-2rem))] overflow-hidden pop-surface tone-critical rounded-2xl border border-critical-line p-3"
     >
-      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-critical-solid" />
-
       <div className="flex items-center gap-2">
-        <p className="flex min-w-0 flex-1 items-center gap-1.5 text-xs font-semibold tracking-wide text-critical uppercase">
+        <p className="flex min-w-0 flex-1 items-center gap-1.5 text-xs font-semibold text-critical">
           {escalated ? (
             <BellRing className="size-3.5 shrink-0" aria-hidden="true" />
           ) : (

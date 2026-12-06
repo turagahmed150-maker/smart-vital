@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGrid, ShieldCheck } from "lucide-react";
+import { Info, LayoutGrid } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -61,7 +61,7 @@ function SidebarLink({
 
 export function Sidebar() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col glass-panel border-r border-line lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col bg-surface border-r border-line lg:flex">
       <div className="flex h-16 shrink-0 items-center px-5">
         <Brand href="/dashboard" />
       </div>
@@ -69,7 +69,7 @@ export function Sidebar() {
         <PatientNav />
       </Suspense>
       <footer className="flex shrink-0 items-start gap-2 border-t border-line px-5 py-4 text-xs text-ink-subtle">
-        <ShieldCheck className="mt-px size-4 shrink-0" aria-hidden="true" />
+        <Info className="mt-px size-4 shrink-0" aria-hidden="true" />
         <p>Simulated data only. No real patient data is used.</p>
       </footer>
     </aside>
@@ -100,7 +100,7 @@ function PatientNav() {
             <div className="flex items-center justify-between px-2 pb-1.5">
               <h2
                 id={`risk-${level}`}
-                className="flex items-center gap-2 text-xs font-medium tracking-wide text-ink-subtle uppercase"
+                className="flex items-center gap-2 text-xs font-medium text-ink-subtle"
               >
                 <RiskBars level={level} />
                 {RISK_LABEL[level]}

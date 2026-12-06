@@ -20,6 +20,7 @@ const CALM = new THREE.Color("#2fae82");
 const WARN = new THREE.Color("#e6a03a");
 const CRIT = new THREE.Color("#e8405e");
 const PARTICLES = 72;
+const IDLE_AFTER_S = 5;
 
 function track({ stops, values }: Track, p: number): number {
   if (p <= stops[0]) return values[0];
@@ -62,7 +63,7 @@ function Scene({ progress, reduced }: { progress: MotionValue<number>; reduced: 
   const light = useRef<THREE.PointLight>(null);
   const particles = useRef<THREE.InstancedMesh>(null);
   const particleMaterial = useRef<THREE.MeshStandardMaterial>(null);
-  const live = useRef({ severity: 0, stream: 0.15, x: 2.3, camZ: 8.4, rotY: -0.28, flatten: 1, along: 0.62, tiltX: 0, tiltY: 0 });
+  const live = useRef({ severity: 0, stream: 0.15, x: 2.3, camZ: 8.4, rotY: -0.28, flatten: 1, along: 0.62, tiltX: 0, tiltY: 0, time: 0, lastP: -1, lastPointer: "", sinceInput: 0 });
 
   const curve = useMemo(() => heartbeatCurve(), []);
   const tube = useMemo(() => new THREE.TubeGeometry(curve, 720, 0.055, 12, false), [curve]);
@@ -85,6 +86,17 @@ function Scene({ progress, reduced }: { progress: MotionValue<number>; reduced: 
     const s = live.current;
     const narrow = state.size.width < 768;
     const lambda = reduced ? 30 : 3.2;
+
+    const pointerKey = `${state.pointer.x.toFixed(3)},${state.pointer.y.toFixed(3)}`;
+    if (p !== s.lastP || pointerKey !== s.lastPointer) {
+      s.lastP = p;
+      s.lastPointer = pointerKey;
+      s.sinceInput = 0;
+    } else {
+      s.sinceInput += delta;
+    }
+    const idle = reduced || s.sinceInput > IDLE_AFTER_S;
+    if (!idle) s.time += delta;
 
     s.severity = THREE.MathUtils.damp(s.severity, track(TRACKS.severity, p), lambda, delta);
     s.stream = THREE.MathUtils.damp(s.stream, track(TRACKS.stream, p), lambda, delta);
@@ -115,7 +127,7 @@ function Scene({ progress, reduced }: { progress: MotionValue<number>; reduced: 
     particleMaterial.current?.color.copy(color);
     particleMaterial.current?.emissive.copy(color);
 
-    if (!reduced) s.along = (s.along + delta * (0.11 + 0.12 * s.severity)) % 1;
+    if (!idle) s.along = (s.along + delta * (0.11 + 0.12 * s.severity)) % 1;
     const point = curve.getPointAt(s.along);
     pulse.current?.position.copy(point);
     light.current?.position.copy(point);
@@ -123,7 +135,7 @@ function Scene({ progress, reduced }: { progress: MotionValue<number>; reduced: 
 
     const mesh = particles.current;
     if (mesh) {
-      const time = state.clock.elapsedTime;
+      const time = s.time;
       seeds.forEach((seed, i) => {
         const travel = reduced ? seed.t : (seed.t + time * seed.speed) % 1;
         const anchor = curve.getPointAt(travel);
