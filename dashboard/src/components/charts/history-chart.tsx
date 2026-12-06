@@ -16,7 +16,8 @@ import {
 import { formatAxisTime, type TrendVital } from "@/components/charts/chart-theme";
 import { cn } from "@/lib/cn";
 import { formatClock, formatValue, VITAL_DISPLAY } from "@/lib/vitals/display";
-import type { HistoryEntry } from "@/lib/vitals/feed";
+import { breakAtGaps, OFFLINE_AFTER_INTERVALS, type HistoryEntry } from "@/lib/vitals/feed";
+import { FEED_INTERVAL_MS } from "@/stores/feed";
 import type { VitalLimits } from "@/lib/vitals/rules";
 import type { Status } from "@/lib/vitals/types";
 
@@ -27,7 +28,10 @@ interface Row {
   status: Status;
   late: boolean;
   rejected: boolean;
+  gap: boolean;
 }
+
+const MAX_GAP_MS = FEED_INTERVAL_MS * OFFLINE_AFTER_INTERVALS;
 
 const STATUS_FILL: Record<Status, string> = {
   normal: "var(--normal-solid)",
@@ -42,7 +46,7 @@ const STATUS_META: Record<Status, { label: string; Icon: typeof Check; tone: str
 };
 
 function toRows(history: HistoryEntry[], vital: TrendVital): Row[] {
-  return history.map((entry) => {
+  const rows = history.map((entry): Row => {
     const value = entry.reading[vital];
     return {
       t: entry.reading.timestamp,
@@ -51,8 +55,18 @@ function toRows(history: HistoryEntry[], vital: TrendVital): Row[] {
       status: value === null ? "normal" : entry.scores[vital] ?? "normal",
       late: entry.late,
       rejected: entry.rejected.includes(vital),
+      gap: false,
     };
   });
+  return breakAtGaps(rows, MAX_GAP_MS, (t) => ({
+    t,
+    v: null,
+    d: null,
+    status: "normal",
+    late: false,
+    rejected: false,
+    gap: true,
+  }));
 }
 
 function domainFor(rows: Row[], vital: TrendVital, limits: VitalLimits): [number, number] {
@@ -104,12 +118,12 @@ function ChartTooltip({
   const meta = STATUS_META[row.status];
 
   return (
-    <div className="min-w-44 glass-pop rounded-xl border border-line px-3 py-2.5 text-xs">
+    <div className="min-w-44 pop-surface rounded-xl border border-line px-3 py-2.5 text-xs">
       <p className="text-ink-muted">{formatClock(row.t)}</p>
       {row.v === null ? (
         <p className="mt-1.5 flex items-center gap-1.5 font-medium text-ink-muted">
           {row.rejected ? <Ban className="size-3.5" aria-hidden="true" /> : <Unplug className="size-3.5" aria-hidden="true" />}
-          {row.rejected ? "Impossible value rejected" : "No signal"}
+          {row.rejected ? "Impossible value rejected" : row.gap ? "No readings received" : "No signal"}
         </p>
       ) : (
         <>

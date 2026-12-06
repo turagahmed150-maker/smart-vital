@@ -132,6 +132,22 @@ export function reclassifyLatest(feed: PatientFeed, thresholds: Thresholds): Pat
 
 export type FeedHealth = "waiting" | "live" | "delayed" | "offline";
 
+export const OFFLINE_AFTER_INTERVALS = 10;
+
+export function breakAtGaps<T extends { t: number }>(
+  rows: T[],
+  maxGapMs: number,
+  gapRow: (t: number) => T,
+): T[] {
+  const out: T[] = [];
+  for (const row of rows) {
+    const previous = out.at(-1);
+    if (previous && row.t - previous.t > maxGapMs) out.push(gapRow(previous.t + 1));
+    out.push(row);
+  }
+  return out;
+}
+
 export function feedHealth(
   feed: PatientFeed | undefined,
   now: number,
@@ -139,7 +155,7 @@ export function feedHealth(
 ): FeedHealth {
   if (!feed?.latest || feed.lastReceivedAt === null) return "waiting";
   const silence = now - feed.lastReceivedAt;
-  if (silence > intervalMs * 10) return "offline";
+  if (silence > intervalMs * OFFLINE_AFTER_INTERVALS) return "offline";
   if (silence > intervalMs * 2.5) return "delayed";
   return "live";
 }

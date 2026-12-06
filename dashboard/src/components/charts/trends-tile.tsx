@@ -18,6 +18,9 @@ const LiveChart = dynamic(() => import("@/components/charts/live-chart"), {
 });
 
 type Mode = "live" | "history";
+type Range = "recent" | "all";
+
+const RECENT_MS = 30 * 60_000;
 
 function LegendItem({ swatch, label }: { swatch: string; label: string }) {
   return (
@@ -42,7 +45,13 @@ export function TrendsTile({
   const [mode, setMode] = useState<Mode>("history");
   const [vital, setVital] = useState<TrendVital>("heartRate");
   const { feed, paused } = usePatientData(patientId);
-  const history = feed?.history ?? [];
+  const [range, setRange] = useState<Range>("recent");
+  const allHistory = feed?.history ?? [];
+  const newest = allHistory.at(-1)?.reading.timestamp ?? 0;
+  const history =
+    range === "recent"
+      ? allHistory.filter((entry) => entry.reading.timestamp >= newest - RECENT_MS)
+      : allHistory;
   const display = VITAL_DISPLAY[vital];
   const thresholds = usePatientThresholds(patientId);
   const limits = thresholds[vital];
@@ -74,6 +83,17 @@ export function TrendsTile({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {mode === "history" ? (
+            <Segmented
+              label="Time range"
+              options={[
+                { value: "recent", label: "30 min" },
+                { value: "all", label: "All" },
+              ]}
+              value={range}
+              onChange={setRange}
+            />
+          ) : null}
           <Segmented
             label="Vital to chart"
             options={vitals}
@@ -95,7 +115,7 @@ export function TrendsTile({
       <div role="figure" aria-label={summary} className="relative mt-4 h-72">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key={`${mode}-${vital}`}
+            key={`${mode}-${vital}-${range}`}
             className={cn(
               "absolute inset-0",
               mode === "live" && "flex flex-col [&>*:last-child]:min-h-0 [&>*:last-child]:flex-1",
@@ -106,7 +126,7 @@ export function TrendsTile({
             transition={{ duration: 0.15, ease: "easeOut" }}
           >
             {mode === "live" ? (
-              <LiveChart vital={vital} history={history} paused={paused} limits={limits} />
+              <LiveChart vital={vital} history={allHistory} paused={paused} limits={limits} />
             ) : (
               <HistoryChart vital={vital} history={history} limits={limits} />
             )}

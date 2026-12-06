@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptyFeed, feedHealth, HISTORY_LIMIT, ingest, type PatientFeed } from "./feed";
+import { breakAtGaps, emptyFeed, feedHealth, HISTORY_LIMIT, ingest, type PatientFeed } from "./feed";
 import { applyFaults, createSensorState } from "./faults";
 import { Rng } from "./random";
 import type { Reading } from "./types";
@@ -143,5 +143,21 @@ describe("applyFaults", () => {
     const result = applyFaults(reading(0), stalled, new Rng(1));
     expect(result.sent).toEqual([]);
     expect(result.state.stalledTicks).toBe(2);
+  });
+});
+
+describe("breakAtGaps", () => {
+  const gap = (t: number) => ({ t, v: null as number | null });
+
+  it("adds a break where no reading arrived for longer than the limit", () => {
+    const rows = [{ t: 0, v: 97 }, { t: 3000, v: 96 }, { t: 9_000_000, v: 98 }];
+    const out = breakAtGaps(rows, 30_000, gap);
+    expect(out.map((row) => row.v)).toEqual([97, 96, null, 98]);
+    expect(out[2].t).toBe(3001);
+  });
+
+  it("leaves a steady feed unchanged", () => {
+    const rows = [{ t: 0, v: 97 }, { t: 3000, v: 96 }, { t: 6000, v: 95 }];
+    expect(breakAtGaps(rows, 30_000, gap)).toEqual(rows);
   });
 });
