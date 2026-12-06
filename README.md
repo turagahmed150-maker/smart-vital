@@ -17,7 +17,7 @@ Readings come from simulated wearables on the patient side (the edge) and travel
 **Current status (6 December 2026):**
 - **Built, connected and tested:** the simulator, the trained model, the backend (MQTT feed, API, database, alerts and access control) and the clinician dashboard. The dashboard shows the API's live readings, the model's verdict and confidence, and its alerts. All four services run in containers with one `docker compose up --build` (T12), and an API outage loses no readings (T27).
 - **Written:** ethics, security and sustainability checklist with a threat model, test evidence with screenshots, the report (`docs/report/report.md`) and the presentation plan.
-- **To do:** finishing the report's reflection and the AI declaration, and rehearsing the demonstration.
+- **To do:** checking the AI declaration in my own words, adding the repository link to the report, finishing the slides and rehearsing the demonstration to 10 minutes.
 
 ## How the requirements are met
 See [`docs/requirements-checklist.md`](docs/requirements-checklist.md): each requirement, where it is implemented, and the test that proves it. The test cases and their results are in [`docs/test-plan.md`](docs/test-plan.md).
@@ -97,7 +97,9 @@ jupyter nbconvert --to notebook --execute --inplace 02_model_comparison.ipynb
 See [`docs/assumptions.md`](docs/assumptions.md). The dashboard's limitations are listed in [`dashboard/README.md`](dashboard/README.md#limitations).
 
 ## Use of AI tools
-I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual Studio Code, throughout this project, from November to December 2026. I am declaring its use in full, as the university's regulations on AI require.
+I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual Studio Code, throughout this project, from November to December 2026. This section sets out what it did, what I did and how its work was checked, as the university's regulations on AI require.
+
+**How I worked with it.** I worked in phases. For each phase I set the goal and the rules from the brief and the starter guide. The assistant proposed options and produced the code or text. I ran and previewed the result on my own machine, and approved it before it was committed to the repository.
 
 **What the AI assistant did**
 - **Code:** wrote most of the code, from my instructions and decisions:
@@ -111,15 +113,20 @@ I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual St
 - **Documents:** drafted the written documents:
   - the requirements checklist, test plan, assumptions log, ADRs and data card;
   - the ethics and security checklist, the design plan write-up and the presentation plan;
-  - this report, including the reflection in section 8, drafted from the record of the project;
+  - the technical report, including the reflection in section 8, drafted from the record of the project;
   - the slide deck.
 
 **What I did**
 - **Brief:** chose how to interpret the brief, and set the requirements and the rules the work had to follow.
-- **Decisions:** chose between the options the assistant presented.
-- **Review:** worked in phases, previewed each phase on my own machine, and approved it before it was committed to the repository.
+- **Decisions:** chose between the options the assistant presented. The decisions and the evidence behind them are recorded in the architecture decision records (`docs/adr/`).
+- **Review:** previewed and approved each phase before it was committed.
 
-**Responsibility.** I have read the code and documents submitted, and I take responsibility for them. Every result in this report comes from the code in the repository and can be reproduced from it. No real patient data was given to the AI tool or used anywhere in the project.
+**How the work was checked.** I did not take the assistant's output on trust:
+- Every result in the report comes from the code in the repository and can be reproduced from it.
+- Figures were checked against the data. One figure the assistant first wrote for the training data's label mix was wrong and was corrected (section 8 of the report).
+- Tests were designed to break the system, not only to confirm it. Stopping the API (T27) showed that a claim of no lost readings was wrong, which led to the fix in the broker's settings.
+
+**Responsibility.** I have read the code and documents submitted, and I take responsibility for them. No real patient data was given to the AI tool or used anywhere in the project.
 
 ## References
 Harvard style: [`docs/report/references.md`](docs/report/references.md).

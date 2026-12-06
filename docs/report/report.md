@@ -289,7 +289,9 @@ Tanenbaum, A.S. and Van Steen, M. (2007) *Distributed systems: principles and pa
 
 ## Appendix D: Use of AI tools
 
-I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual Studio Code, throughout this project, from November to December 2026. I am declaring its use in full, as the university's regulations on AI require.
+I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual Studio Code, throughout this project, from November to December 2026. This section sets out what it did, what I did and how its work was checked, as the university's regulations on AI require.
+
+**How I worked with it.** I worked in phases. For each phase I set the goal and the rules from the brief and the starter guide. The assistant proposed options and produced the code or text. I ran and previewed the result on my own machine, and approved it before it was committed to the repository.
 
 **What the AI assistant did**
 - **Code:** wrote most of the code, from my instructions and decisions:
@@ -308,7 +310,12 @@ I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual St
 
 **What I did**
 - **Brief:** chose how to interpret the brief, and set the requirements and the rules the work had to follow.
-- **Decisions:** chose between the options the assistant presented.
-- **Review:** worked in phases, previewed each phase on my own machine, and approved it before it was committed to the repository.
+- **Decisions:** chose between the options the assistant presented. The decisions and the evidence behind them are recorded in the architecture decision records (`docs/adr/`).
+- **Review:** previewed and approved each phase before it was committed.
 
-**Responsibility.** I have read the code and documents submitted, and I take responsibility for them. Every result in this report comes from the code in the repository and can be reproduced from it. No real patient data was given to the AI tool or used anywhere in the project.
+**How the work was checked.** I did not take the assistant's output on trust:
+- Every result in the report comes from the code in the repository and can be reproduced from it.
+- Figures were checked against the data. One figure the assistant first wrote for the training data's label mix was wrong and was corrected (section 8).
+- Tests were designed to break the system, not only to confirm it. Stopping the API (T27) showed that a claim of no lost readings was wrong, which led to the fix in the broker's settings.
+
+**Responsibility.** I have read the code and documents submitted, and I take responsibility for them. No real patient data was given to the AI tool or used anywhere in the project.
