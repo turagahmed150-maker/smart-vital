@@ -2,7 +2,7 @@
 
 > A prototype that streams simulated patient vital signs, classifies each reading as Normal, Warning or Critical, alerts the assigned clinician, and shows trends on a clinician dashboard.
 
-**Student:** Arafat Sany · **Student ID:** [to add] · **Module:** CMS22301 Intelligent Systems and Emerging Technologies · Ravensbourne University London
+**Student:** Md Toriqul Islam · **Student ID:** 98168824 · **Module:** CMS22301 Intelligent Systems and Emerging Technologies · Ravensbourne University London
 
 ## What it does
 Smart Vitals is a remote monitoring pilot for MedLink Community Health Trust. Wearable sensors (simulated in software) send each patient's heart rate, SpO2, blood pressure, temperature and, for patients with diabetes, blood glucose. Every reading is classified as Normal, Warning or Critical. When a reading is Critical, the assigned clinician gets one alert for the episode, with the patient ID, the time and every failing vital; an alert nobody acknowledges is escalated. Clinicians see only their own patients, review trends and history, and set alert thresholds for each patient.
@@ -14,10 +14,10 @@ No real patient data is used at any stage.
 
 Readings come from simulated wearables on the patient side (the edge) and travel over MQTT to the API in the cloud. There they are validated, classified by the trained model, stored per patient and turned into alerts for the assigned clinician. A light rule on each device keeps warning, and buffers its readings, when the cloud cannot be reached. The clinician dashboard reaches the API through its own small server, which keeps the sign-in token in an httpOnly cookie and fetches new readings every second. The broker, the API, the simulator and the dashboard run as containers with Docker Compose. Key decisions: [`docs/adr/`](docs/adr/) (ADR 4: architecture, ADR 5: access control, ADR 6: how the dashboard connects).
 
-**Current status (29 November 2026):**
-- **Built, connected and tested:** the simulator, the trained model, the backend (MQTT feed, API, database, alerts and access control) and the clinician dashboard, which now shows the API's live readings, the model's verdict and confidence, and its alerts.
-- **Written:** ethics, security and sustainability checklist with a threat model, test evidence with screenshots, a full report draft (`docs/report/report.md`) and the presentation plan.
-- **To do:** running the containers once Docker is available, the open test T27, and finishing the report.
+**Current status (6 December 2026):**
+- **Built, connected and tested:** the simulator, the trained model, the backend (MQTT feed, API, database, alerts and access control) and the clinician dashboard. The dashboard shows the API's live readings, the model's verdict and confidence, and its alerts. All four services run in containers with one `docker compose up --build` (T12), and an API outage loses no readings (T27).
+- **Written:** ethics, security and sustainability checklist with a threat model, test evidence with screenshots, the report (`docs/report/report.md`) and the presentation plan.
+- **To do:** finishing the report's reflection and the AI declaration, and rehearsing the demonstration.
 
 ## How the requirements are met
 See [`docs/requirements-checklist.md`](docs/requirements-checklist.md): each requirement, where it is implemented, and the test that proves it. The test cases and their results are in [`docs/test-plan.md`](docs/test-plan.md).
@@ -72,7 +72,9 @@ Copy `.env.example` to `.env` once (it holds the demo password and the device ke
 docker compose up --build       # broker, API, simulator and dashboard (http://localhost:3000)
 ```
 
-or, without Docker, in three terminals with the virtual environment active:
+Docker is the recommended way to run it. Its broker (Mosquitto) holds readings for the API if the API restarts, so none are lost (test T27). The local broker below does not.
+
+Or, without Docker, in three terminals with the virtual environment active:
 
 ```bash
 amqtt -c mqtt/local-broker.yaml                           # MQTT broker on 127.0.0.1:1883
@@ -95,7 +97,29 @@ jupyter nbconvert --to notebook --execute --inplace 02_model_comparison.ipynb
 See [`docs/assumptions.md`](docs/assumptions.md). The dashboard's limitations are listed in [`dashboard/README.md`](dashboard/README.md#limitations).
 
 ## Use of AI tools
-[To be written by the student: where and how AI assistants were used, following the university's regulations.]
+I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual Studio Code, throughout this project, from November to December 2026. I am declaring its use in full, as the university's regulations on AI require.
+
+**What the AI assistant did**
+- **Code:** wrote most of the code, from my instructions and decisions:
+  - the patient simulator and training data generator;
+  - the model notebooks and the model comparison;
+  - the FastAPI backend (MQTT ingest, classification, alerts, storage, access control);
+  - the Python and dashboard tests;
+  - the Dockerfiles and Docker Compose set-up;
+  - the clinician dashboard and its connection to the API.
+- **Running the system:** ran the tests, the end-to-end measurements and the container tests, and captured the screenshots in `docs/results/`.
+- **Documents:** drafted the written documents:
+  - the requirements checklist, test plan, assumptions log, ADRs and data card;
+  - the ethics and security checklist, the design plan write-up and the presentation plan;
+  - this report, including the reflection in section 8, drafted from the record of the project;
+  - the slide deck.
+
+**What I did**
+- **Brief:** chose how to interpret the brief, and set the requirements and the rules the work had to follow.
+- **Decisions:** chose between the options the assistant presented.
+- **Review:** worked in phases, previewed each phase on my own machine, and approved it before it was committed to the repository.
+
+**Responsibility.** I have read the code and documents submitted, and I take responsibility for them. Every result in this report comes from the code in the repository and can be reproduced from it. No real patient data was given to the AI tool or used anywhere in the project.
 
 ## References
 Harvard style: [`docs/report/references.md`](docs/report/references.md).

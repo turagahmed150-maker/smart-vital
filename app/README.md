@@ -13,7 +13,7 @@ uvicorn app.main:create_app --factory --port 8000         # 2: the API
 python -m simulator.publish --broker 127.0.0.1 --tick 3   # 3: 60 simulated wearables
 ```
 
-**With Docker:** `docker compose up --build` starts the Mosquitto broker, the API and the simulator.
+**With Docker (recommended):** `docker compose up --build` starts the Mosquitto broker, the API, the simulator and the dashboard (tested in T12). Mosquitto holds readings for the API while it restarts, up to 100,000 messages (`mqtt/mosquitto.conf`, T27). The local amqtt broker above does not, so readings sent while the API is down are lost.
 
 Then open **http://localhost:8000/docs**: interactive documentation for every endpoint. Sign in with `POST /auth/login` (a demo account from `dashboard/README.md`, password from `.env`), copy the token, press **Authorize** and paste it.
 

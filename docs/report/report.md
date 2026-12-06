@@ -1,9 +1,7 @@
 # Smart Vitals: an Intelligent Patient Monitoring System for MedLink Community Health Trust
 
 **Technical report** · CMS22301 Intelligent Systems and Emerging Technologies · Ravensbourne University London
-**Student:** Arafat Sany · **Student ID:** [to add] · **Repository:** _&lt;add repository URL&gt;_
-
-> **Draft for the student to review.** Check every claim against the repository, rewrite it in your own words where it does not sound like you, complete the parts marked [to add], and declare the use of AI tools as the university requires.
+**Student:** Md Toriqul Islam · **Student ID:** 98168824 · **Repository:** _&lt;add repository URL&gt;_
 
 ## 1. Introduction
 
@@ -39,10 +37,10 @@ I compared a baseline and four learning approaches on the same simulated data (`
 - **D:** histogram-based gradient boosting on the same history features (Friedman, 2001; Ke et al., 2017), as implemented in scikit-learn (Pedregosa et al., 2011).
 
 Two choices make the comparison honest:
-- **Unseen patients.** Every approach was tested on 48 patients that no model saw during training. The split is by patient, so readings from one person never appear on both sides.
+- **Unseen patients.** Every approach was tested on 48 patients that no model saw during training. The split is by patient, so readings from one person never appear on both sides. The test patients were set aside before any model was tuned, so the scores were not flattered by choices made while looking at them (Géron, 2022).
 - **Cross-validation.** Each approach was also cross-validated with five patient-grouped folds.
 
-I chose recall for Critical as the main measure, because a missed Critical reading can cost a life while a false alarm costs a clinician's time. False alarms per 100 Normal readings measure the opposite risk.
+I chose recall for Critical as the main measure, because a missed Critical reading can cost a life while a false alarm costs a clinician's time. False alarms per 100 Normal readings measure the opposite risk. Accuracy alone would mislead: about 80% of readings are Normal, so a model that never raised an alert would still look accurate (Kelleher, Mac Namee and D'Arcy, 2020).
 
 | Approach | Recall for Critical (5-fold CV) | F1 (macro) | False alarms per 100 Normal | Size, time per reading |
 |---|---|---|---|---|
@@ -55,7 +53,7 @@ I chose recall for Critical as the main measure, because a missed Critical readi
 Logistic regression was clearly worst. A single weight per vital cannot express that a heart rate can be dangerous both when too low and when too high. History helped both tree models, because deterioration in the simulation builds over several minutes. C and D were close on recall. D had the best F1 and the fewest false alarms, and it was 22 times smaller and about 10 times faster than C. It also produces well-spread probabilities, which I use for the decision threshold and show to the clinician. I chose D (ADR 3).
 
 Two further decisions moved recall past my target of 0.90:
-- **A lower Critical threshold.** The model answers Critical when its probability of Critical is at least 0.2, instead of taking the most likely class. This is justified because a missed alert is worse than a false one (assumption A16).
+- **A lower Critical threshold.** The model answers Critical when its probability of Critical is at least 0.2, instead of taking the most likely class. This is justified because a missed alert is worse than a false one (assumption A16). When errors have unequal costs, the sensible decision is the one with the lowest expected cost, not the most probable class (Russell and Norvig, 2021).
 - **A safety net against late reactions.** Testing showed the model reacted one reading late when a single vital crashed suddenly, because its history features still looked calm. I added a safety net modelled on NEWS2's single-parameter trigger (Royal College of Physicians, 2017): any one vital that scores 3 points makes the reading Critical at once.
 
 On the unseen patients the final decision reaches:
@@ -72,7 +70,7 @@ The second comparison was edge against cloud (`docs/approaches.md`, comparison 2
 - **Edge only.** Running everything on the wearable gives instant decisions and sends little data. But the clinician still has to be told over the network, every device must be updated when the model changes, and the device would need the patient's history and custom limits.
 - **Cloud only.** Running everything in the cloud keeps the model in one place and gives it the full history. But it makes no decision at all during a network outage.
 
-I chose a split:
+I chose a split, with decisions made in the cloud and simple local control kept on the device, as in the higher deployment levels of Bahga and Madisetti (2014):
 - **Cloud:** the model runs in the cloud.
 - **Device:** each device runs the simple points rule, warns locally and buffers its readings when it cannot reach the broker.
 
@@ -80,16 +78,13 @@ I measured both sides:
 - **Delay:** from a reading being taken to it being classified and stored took a median of 0.7 s (95th percentile 1.3 s), well inside the 3-second reading interval.
 - **Outage:** with the broker stopped for 21 s, the devices raised 39 local warnings. When the broker returned they delivered all 1,273 buffered readings, so none was lost.
 
-The split costs some duplication, because the rule exists in two places. It also cannot cover every outage: section 6 reports an API outage that lost readings.
+The split costs some duplication, because the rule exists in two places. The device buffer also covers only the link from device to broker. Surviving an outage of the API itself depends on the broker queueing messages for it (section 6). Message-queuing middleware gives persistent communication, delivering to a receiver that is not running at the time, but only as long as its queues last (Tanenbaum and Van Steen, 2007).
 
 ## 3. Requirements, assumptions and data
 
-`docs/requirements-checklist.md` maps each requirement (R1 to R11) to the code and to the test that proves it. All are met except three, which are partly met:
-- **R7:** the written data-protection assessment is in `docs/ethics-security-checklist.md`, but no real deployment exists to assess.
-- **R11:** the containers have not yet been run, because Docker needs a Windows restart (test T12).
-- **Output 4:** test T27 is still open.
+`docs/requirements-checklist.md` maps each requirement (R1 to R11) to the code and to the test that proves it. All eleven are met. One qualification: R7's data-protection assessment (`docs/ethics-security-checklist.md`) describes what a real deployment would need, because there is no real deployment to assess. The brief allows a patient-facing view but does not require one, and I did not build one (A25).
 
-I recorded 24 assumptions as I made them (`docs/assumptions.md`). The most important are:
+I recorded 26 assumptions as I made them (`docs/assumptions.md`). The most important are:
 - the labels come from the module's points rule applied to each patient's true state, not from clinical outcomes (A2, A14);
 - deterioration builds over 20 to 60 minutes rather than appearing in one reading (A15);
 - a missed Critical is worse than a false alarm (A16);
@@ -111,7 +106,7 @@ The architecture has four parts:
 - **Edge:** 60 simulated wearables publish to an MQTT broker with QoS 1, one topic per patient (OASIS, 2014). Each device keeps the points rule and a buffer.
 - **Cloud API:** a FastAPI service, run as one container. It subscribes to the broker, validates and classifies each reading, and stores readings, alerts, thresholds and an access log in SQLite. It also serves a REST API.
 - **Dashboard:** a Next.js application whose own server stands between the browser and the API.
-- **Containers:** Docker Compose runs the broker, API, simulator and dashboard together.
+- **Containers:** Docker Compose starts the broker (Mosquitto), API, simulator and dashboard together with one command (T12). Every port listens on the local machine only.
 
 I kept the API as a *modular monolith*: one service with separate modules for ingest, classification, alerts, thresholds and security. I did not split it into microservices. The pilot needs about 20 readings a second, and one instance handles about 50 (A19). Splitting it would add network hops and failure points without any measured need. The cost is that the API cannot be scaled per module. The modules already communicate through plain functions, so they could be separated later.
 
@@ -127,7 +122,7 @@ Six architecture decision records explain the main choices (`docs/adr/`):
 
 **Ingestion (R2, R9).** Each message is checked against a schema. A message seen before, by its message ID or by the same patient and time, is stored once: QoS 1 delivers *at least* once, so the receiver must be idempotent (Kleppmann, 2017). Physically impossible values, such as SpO2 above 100%, are removed and recorded rather than scored (A10). A reading older than the patient's latest is filed in the history at its own time but never changes the current status. A missing vital is carried forward for at most three readings when the model's history features are built.
 
-**Classification (R3, R10).** For each reading the API builds the patient's last ten readings and computes 29 features: the current values, and for each vital the last value, the 3- and 10-reading averages and the trend. The model gives a probability for each class, and the 0.2 threshold and the red flags then decide.
+**Classification (R3, R10).** For each reading the API builds the patient's last ten readings and computes 29 features: the risk group and diabetes status, the six current vitals, a count of missing vitals, and for heart rate, SpO2, systolic pressure, temperature and glucose the last value, the 3- and 10-reading averages and the trend. The model gives a probability for each class, and the 0.2 threshold and the red flags then decide.
 
 A clinician can set limits for one patient, for example a COPD patient whose usual SpO2 is 92%. The model was trained on the default limits, so readings are first mapped onto the default scale, piecewise between the patient's limits and the default ones (`app/thresholds.py`). This means a custom limit changes both the model's decision and the explanation. A test shows SpO2 92% is Normal for a patient with COPD limits and Warning for another patient. The API records whether the model or a red flag decided.
 
@@ -181,20 +176,26 @@ Results by group show a weakness:
 - **Broker outage:** a 21-second outage lost no readings (T20).
 - **Access control:** a clinician opening another clinician's patient gets 403 both in the API and on the dashboard (T4, T23).
 - **Simulated deterioration:** the patient turned Critical with "a 91% chance of Critical", and one alert appeared and was acknowledged (T25).
+- **Containers:** all four services started with `docker compose up --build`. Within 40 seconds the API was healthy, with the model loaded and readings arriving through Mosquitto. Signing in through the dashboard container and simulating a deterioration opened an alert for the right clinician (T12, `docs/results/containers.md`).
 
-**An honest failure (T27).** When I stopped the *API* rather than the broker for about 60 seconds, the dashboard behaved correctly:
+**A failure found by testing, and fixed (T27).** I stopped the *API*, rather than the broker, for 60 seconds. The dashboard behaved correctly throughout:
 - it showed a warning banner;
 - it marked the patients Offline;
 - it raised no false alert;
 - it reconnected by itself.
 
-But 63 seconds of one patient's readings were never stored. The devices' buffer protects only the link from device to broker. The lightweight broker I used without Docker did not queue messages for the API while it was away. Mosquitto, which the containers use, does queue QoS 1 messages for a persistent session. I will repeat the test with Docker. If it still fails, a persistent queue, or devices that resend until the API confirms storage, would fix it. I also corrected the dashboard's banner, which had claimed that no reading would be lost.
+The readings themselves were another matter, and the test took three runs.
+1. **Lightweight local broker (amqtt), used without Docker:** 63 seconds of one patient's readings were never stored. The devices' buffer protects only the link from device to broker, and this broker did not queue messages for the absent API.
+2. **Mosquitto in the containers:** the API's persistent session (QoS 1, `clean_session=False`) worked, but about 15% of the outage minute's readings were still lost. Mosquitto keeps only 1,000 messages for an absent client by default, and 60 patients send about 1,200 a minute.
+3. **Mosquitto with that limit raised to 100,000:** 1,129 readings were stored for the outage minute, against 1,124 in the minute before and 1,131 in the minute after. All were filed at the time they were taken, and no alert was raised wrongly.
+
+The limit now covers about 80 minutes of API downtime at the pilot's rate. A longer outage would still lose data, so a real service would need a durable queue and alerts on the broker's queue length. Earlier, I corrected the dashboard's banner, which had claimed that no reading would be lost.
 
 ## 7. Ethical, security, privacy, sustainability and societal implications (Output 3)
 
 The full checklist and a STRIDE threat model (Shostack, 2014) are in `docs/ethics-security-checklist.md`.
 
-**Privacy.** Health data is special category data under UK GDPR. A real MedLink service would rely on Article 9(2)(h), the provision of health care (UK GDPR; Data Protection Act 2018), and would need a Data Protection Impact Assessment. My design minimises data in three ways:
+**Privacy.** Health data is special category data under UK GDPR. A real MedLink service would rely on Article 9(2)(h), the provision of health care (UK GDPR; Data Protection Act 2018), and would need a Data Protection Impact Assessment. Floridi (2013) argues that personal information is part of who a person is, not just something they own. On that view, even pseudonymous vitals deserve protection. My design minimises data in three ways:
 - only a pseudonymous ID and six vitals travel over MQTT;
 - glucose is dropped for patients without diabetes;
 - names and conditions never leave the API.
@@ -219,9 +220,9 @@ Both would need validation on real, representative data before any clinical use.
 **What works.** The system meets its brief end to end: readings flow from devices to the clinician with the model's verdict in about two seconds, and every requirement has a test.
 
 **What does not, yet.**
-- The containers have not been run (T12).
-- An API outage can lose readings (T27).
-- Low-risk recall is below target.
+- Low-risk recall (0.866) is below my target of 0.90.
+- Readings survive an API outage only while the broker's queue lasts, about 80 minutes at the pilot's rate (T27). The local setup without Docker uses a broker that does not queue at all.
+- Clinicians must keep the dashboard open: alerts reach them only on screen, with no pager, phone or email escalation.
 
 **The biggest limitation is the data.** The labels come from a rule, so the model partly learns that rule, and its 0.904 recall says how well it recovers the rule under noise, not how well it predicts real deterioration. The simulator's choices about how deterioration builds favour history-based models, which may flatter approach D.
 
@@ -233,17 +234,33 @@ Both would need validation on real, representative data before any clinical use.
 - the trust's single sign-on;
 - clinical safety approval.
 
-**What I would do differently.** I built the dashboard before the backend, which meant building parts of it twice. Writing the API contract first would have saved that work. [to add: your own reflection on what you learned, the feedback you received at the Week 7 pitch and how you acted on it.]
+**What I would do differently, and what I learned.**
+
+I built the dashboard first, in Week 8, before any backend existed, and nothing was committed in Week 9 while I set up Python and Docker. The model, the API and the containers were then built in one compressed stretch in Week 10. The starter guide warned against exactly this: build a rough end-to-end "walking skeleton" first, then improve each part. Building the interface first meant building parts of it twice: its in-browser feed, sign-in and threshold storage were later replaced by calls to the API. If I started again, I would write the API contract and a thin, working path from simulator to dashboard in the first week. Then every later improvement would have landed on a system that already worked.
+
+The most useful lesson came from testing failures rather than features. I had believed that QoS 1 and a buffer on each device meant no reading could be lost, and the dashboard's banner even said so. Stopping the API for a minute proved otherwise (T27). The buffer protected only the link from device to broker. The first broker did not queue messages for the absent API. Even Mosquitto lost readings until I found its default limit of 1,000 queued messages. The lesson was that a guarantee holds only along the whole path, and that defaults in infrastructure are decisions too. A claim of reliability needs a test that tries to break it.
+
+On the modelling side, I learned why the module stresses splitting by patient and leading with recall for Critical rather than accuracy. A model that never raised an alert would still have looked about 80% accurate on my data. I also came to see the limits of my own results. Because the labels come from a rule, a recall of 0.904 shows how well the model recovers that rule under noise. It says nothing about how well it would predict real deterioration, and saying so plainly matters more than the number.
+
+Finally, I used an AI coding assistant throughout (Appendix D). It made it possible to build and test far more than I could have alone in the time. It also meant I had to check its output rather than trust it: one figure it first wrote for the training data's label mix was wrong and had to be corrected against the data. Working this way taught me that verifying evidence is as much a part of engineering as writing code.
 
 ## 9. References
+
+Bahga, A. and Madisetti, V. (2014) *Internet of things: a hands-on approach*. Atlanta, GA: VPT.
 
 Breiman, L. (2001) 'Random forests', *Machine Learning*, 45(1), pp. 5–32.
 
 *Data Protection Act 2018*, c. 12. London: The Stationery Office.
 
+Floridi, L. (2013) *The ethics of information*. Oxford: Oxford University Press.
+
 Friedman, J.H. (2001) 'Greedy function approximation: a gradient boosting machine', *The Annals of Statistics*, 29(5), pp. 1189–1232.
 
+Géron, A. (2022) *Hands-on machine learning with Scikit-Learn, Keras and TensorFlow*. 3rd edn. Sebastopol, CA: O'Reilly Media.
+
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q. and Liu, T.-Y. (2017) 'LightGBM: a highly efficient gradient boosting decision tree', in *Advances in Neural Information Processing Systems 30*. Red Hook, NY: Curran Associates, pp. 3146–3154.
+
+Kelleher, J.D., Mac Namee, B. and D'Arcy, A. (2020) *Fundamentals of machine learning for predictive data analytics: algorithms, worked examples, and case studies*. 2nd edn. Cambridge, MA: MIT Press.
 
 Kleppmann, M. (2017) *Designing data-intensive applications*. Sebastopol, CA: O'Reilly Media.
 
@@ -253,9 +270,13 @@ Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O.,
 
 Royal College of Physicians (2017) *National Early Warning Score (NEWS) 2: standardising the assessment of acute-illness severity in the NHS*. London: RCP.
 
+Russell, S. and Norvig, P. (2021) *Artificial intelligence: a modern approach*. 4th edn. Hoboken, NJ: Pearson.
+
 Shostack, A. (2014) *Threat modeling: designing for security*. Indianapolis, IN: Wiley.
 
 Sjoding, M.W., Dickson, R.P., Iwashyna, T.J., Gay, S.E. and Valley, T.S. (2020) 'Racial bias in pulse oximetry measurement', *New England Journal of Medicine*, 383(25), pp. 2477–2478.
+
+Tanenbaum, A.S. and Van Steen, M. (2007) *Distributed systems: principles and paradigms*. 2nd edn. Upper Saddle River, NJ: Pearson Prentice Hall.
 
 *UK General Data Protection Regulation* (Regulation (EU) 2016/679 as retained in UK law by the European Union (Withdrawal) Act 2018).
 
@@ -264,4 +285,30 @@ Sjoding, M.W., Dickson, R.P., Iwashyna, T.J., Gay, S.E. and Valley, T.S. (2020) 
 - **A. User guide:** `README.md`, `app/README.md`, `dashboard/README.md`.
 - **B. Test evidence:** `docs/test-plan.md`, `docs/results/`.
 - **C. Progress log:** `docs/progress-log.md`.
-- **D. Use of AI tools:** [to be written by the student].
+- **D. Use of AI tools:** below.
+
+## Appendix D: Use of AI tools
+
+I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual Studio Code, throughout this project, from November to December 2026. I am declaring its use in full, as the university's regulations on AI require.
+
+**What the AI assistant did**
+- **Code:** wrote most of the code, from my instructions and decisions:
+  - the patient simulator and training data generator;
+  - the model notebooks and the model comparison;
+  - the FastAPI backend (MQTT ingest, classification, alerts, storage, access control);
+  - the Python and dashboard tests;
+  - the Dockerfiles and Docker Compose set-up;
+  - the clinician dashboard and its connection to the API.
+- **Running the system:** ran the tests, the end-to-end measurements and the container tests, and captured the screenshots in `docs/results/`.
+- **Documents:** drafted the written documents:
+  - the requirements checklist, test plan, assumptions log, ADRs and data card;
+  - the ethics and security checklist, the design plan write-up and the presentation plan;
+  - this report, including the reflection in section 8, drafted from the record of the project;
+  - the slide deck.
+
+**What I did**
+- **Brief:** chose how to interpret the brief, and set the requirements and the rules the work had to follow.
+- **Decisions:** chose between the options the assistant presented.
+- **Review:** worked in phases, previewed each phase on my own machine, and approved it before it was committed to the repository.
+
+**Responsibility.** I have read the code and documents submitted, and I take responsibility for them. Every result in this report comes from the code in the repository and can be reproduced from it. No real patient data was given to the AI tool or used anywhere in the project.

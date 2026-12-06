@@ -15,10 +15,10 @@ Ten minutes, live. Rehearse with a timer, and have a recorded demo ready in case
 ## My plan
 
 **Before the session (15 minutes early):**
-- Start the broker, API, simulator and dashboard, either with `docker compose up` or with the four commands in `README.md`.
+- Start everything with `docker compose up --build` (tested in T12) and open http://localhost:3000. Stop anything else using port 3000 first. Use the containers rather than the four local commands: only Mosquitto keeps readings while the API restarts (T27).
 - Sign in as Dr Amara Okafor in one browser window. Open a private window signed in as Dr Daniel Whitfield.
 - Have Swagger (`http://localhost:8000/docs`) open in a tab.
-- Have the backup ready: the screen recording, and the screenshots in `docs/results/screenshots/`. If the backend fails, the dashboard without `.env.local` still runs its browser-only demonstration.
+- Have the backup ready: a screen recording of one full rehearsal (record it beforehand with the Windows Snipping Tool or Win+Alt+R), and the screenshots in `docs/results/screenshots/`. If the backend fails, the dashboard without `.env.local` still runs its browser-only demonstration.
 
 | Time | What I say | What I show |
 |---|---|---|
@@ -31,6 +31,6 @@ Ten minutes, live. Rehearse with a timer, and have a recorded demo ready in case
 **Answers to the likely questions:**
 - **Why this model?** It had the best recall for Critical on unseen patients and in cross-validation, it is 30 times smaller and 10 times faster than the random forest, and its probabilities can be shown to the clinician (ADR 3, `docs/approaches.md`).
 - **Why this edge/cloud split?** The model needs history and per-patient limits, and it must be updated centrally, so it runs in the cloud. A tiny rule on the device keeps warning when the network drops (ADR 4; measured in T20).
-- **What happens when the network drops?** The device buffers its readings and warns locally. The dashboard shows a banner and marks patients Delayed or Offline instead of showing stale values as live (T20, T26).
+- **What happens when the network drops?** The device buffers its readings and warns locally (T20). If the API itself stops, Mosquitto holds the readings for it: in a 60-second outage, none were lost (T27). The dashboard shows a banner and marks patients Delayed or Offline instead of showing stale values as live (T26).
 - **How do you know an alert is not missed?** Recall 0.904 at reading level, all 52 episodes caught at alert level, and red flags for any single severe vital. An unacknowledged alert escalates after 45 seconds.
 - **Is any real patient data used?** No, never. Every patient and reading comes from my simulator.

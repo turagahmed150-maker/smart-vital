@@ -1,0 +1,138 @@
+﻿
+ RUN  v5.1.0 F:/Smart-Vital/dashboard
+
+ ✓ src/lib/vitals/threshold-editor.test.ts > threshold editor (R10) > lists only the limits each vital actually has 4ms
+ ✓ src/lib/vitals/threshold-editor.test.ts > threshold editor (R10) > round-trips limits through slider values 1ms
+ ✓ src/lib/vitals/threshold-editor.test.ts > threshold editor (R10) > keeps limits in order and snaps them to the slider step 0ms
+ ✓ src/lib/vitals/threshold-editor.test.ts > threshold editor (R10) > rejects limits out of range or out of order 1ms
+ ✓ src/lib/vitals/threshold-editor.test.ts > threshold editor (R10) > reports which vitals differ from the defaults 1ms
+ ✓ src/lib/vitals/threshold-editor.test.ts > threshold editor (R10) > changes the classification once applied 1ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > is repeatable: the same seed gives the same readings 8ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > keeps the patient ID and timestamp it was given 1ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > only produces glucose for patients with diabetes 5ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > never reports SpO2 above 100% 12ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > rounds like the notebook: whole numbers, one decimal for SpO2 and temperature 111ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > heartRate = 50 scores 0 4ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > heartRate = 49 scores 2 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > heartRate = 100 scores 0 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > heartRate = 101 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > heartRate = 120 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > heartRate = 121 scores 2 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > spo2 = 94 scores 0 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > spo2 = 93.9 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > spo2 = 91 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > spo2 = 90.9 scores 3 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > systolicBp = 100 scores 0 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > systolicBp = 99 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > systolicBp = 90 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > systolicBp = 89 scores 3 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > systolicBp = 170 scores 0 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > systolicBp = 171 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > systolicBp = 200 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > systolicBp = 201 scores 3 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > temperature = 35.5 scores 0 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > temperature = 35.4 scores 2 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > temperature = 38 scores 0 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > temperature = 38.1 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > temperature = 39 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > temperature = 39.1 scores 2 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > glucose = 70 scores 0 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > glucose = 69 scores 3 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > glucose = 220 scores 0 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > glucose = 221 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > glucose = 300 scores 1 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > glucose = 301 scores 3 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > reports which side of the range the value fell on 0ms
+ ✓ src/lib/vitals/rules.test.ts > scoreVital: limits from the notebook's points rule > gives a missing value no points (sensor dropout must not alert) 0ms
+ ✓ src/lib/vitals/rules.test.ts > statusFromPoints > 0 points is normal 0ms
+ ✓ src/lib/vitals/rules.test.ts > statusFromPoints > 1 points is warning 0ms
+ ✓ src/lib/vitals/rules.test.ts > statusFromPoints > 2 points is warning 0ms
+ ✓ src/lib/vitals/rules.test.ts > statusFromPoints > 3 points is critical 0ms
+ ✓ src/lib/vitals/rules.test.ts > statusFromPoints > 8 points is critical 2ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > is Normal when every vital is in range 0ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > is Warning for one mildly raised vital 0ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > is Warning, not Critical, for a 2-point vital on its own 0ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > is Critical for a single 3-point vital 0ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > adds points across vitals: 2 + 1 is Critical 0ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > ignores glucose for a patient who is not monitored for it 0ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > does not alert when every sensor drops out 0ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > names the vitals that scored, for the alert message 1ms
+ ✓ src/lib/vitals/rules.test.ts > classifyReading > uses per-patient thresholds when they are given 0ms
+ ✓ src/lib/data/patients.test.ts > roster > has sixty patients with unique IDs P001 to P060 5ms
+ ✓ src/lib/data/patients.test.ts > roster > is the same every time it is built 4ms
+ ✓ src/lib/data/patients.test.ts > roster > gives every patient at least one chronic condition 5ms
+ ✓ src/lib/data/patients.test.ts > roster > gives every demo clinician patients in all three risk groups 1ms
+ ✓ src/lib/data/patients.test.ts > access control (requirement 5) > assigns every patient to exactly one clinician 1ms
+ ✓ src/lib/data/patients.test.ts > access control (requirement 5) > lists only the signed-in clinician's own patients 0ms
+ ✓ src/lib/data/patients.test.ts > access control (requirement 5) > lists nothing when nobody is signed in, or the ID is unknown 0ms
+ ✓ src/lib/data/patients.test.ts > access control (requirement 5) > returns a clinician's own patient 0ms
+ ✓ src/lib/data/patients.test.ts > access control (requirement 5) > refuses another clinician's patient 0ms
+ ✓ src/lib/data/patients.test.ts > access control (requirement 5) > answers the same for a patient who does not exist 0ms
+ ✓ src/lib/data/patients.test.ts > access control (requirement 5) > groups a caseload by risk without losing anyone 0ms
+ ✓ src/lib/data/patients.test.ts > mock sign-in > accepts a known email with the demo passcode 0ms
+ ✓ src/lib/data/patients.test.ts > mock sign-in > ignores case and stray spaces in the email 0ms
+ ✓ src/lib/data/patients.test.ts > mock sign-in > rejects a wrong passcode and an unknown email with the same message 0ms
+ ✓ src/lib/data/patients.test.ts > mock sign-in > finds a clinician by ID and returns null otherwise 0ms
+ ✓ src/lib/vitals/feed.test.ts > validateReading (impossible values, R9) > keeps a plausible reading unchanged 5ms
+ ✓ src/lib/vitals/feed.test.ts > validateReading (impossible values, R9) > removes physically impossible values instead of scoring them 1ms
+ ✓ src/lib/vitals/feed.test.ts > validateReading (impossible values, R9) > drops diastolic too when the systolic value was an artefact 0ms
+ ✓ src/lib/vitals/feed.test.ts > validateReading (impossible values, R9) > leaves genuinely low but possible values to the rule 0ms
+ ✓ src/lib/vitals/feed.test.ts > ingest > accepts readings and classifies the latest 3ms
+ ✓ src/lib/vitals/feed.test.ts > ingest > ignores a duplicate message with the same timestamp 1ms
+ ✓ src/lib/vitals/feed.test.ts > ingest > files a late reading in history without replacing the latest 1ms
+ ✓ src/lib/vitals/feed.test.ts > ingest > does not raise Critical for an artefact 1ms
+ ✓ src/lib/vitals/feed.test.ts > ingest > remembers the last real value of a vital that dropped out 1ms
+ ✓ src/lib/vitals/feed.test.ts > ingest > keeps history bounded 17ms
+ ✓ src/lib/vitals/feed.test.ts > feedHealth > is waiting before any reading 1ms
+ ✓ src/lib/vitals/feed.test.ts > feedHealth > moves from live to delayed to offline as silence grows 0ms
+ ✓ src/lib/vitals/feed.test.ts > applyFaults > over many ticks delivers most readings and produces every fault type 130ms
+ ✓ src/lib/vitals/feed.test.ts > applyFaults > sends nothing while a sensor is stalled 0ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > raises an alert with patient ID, timestamp and the failing vitals 8ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > does not alert for Normal or Warning readings 1ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > raises one alert per episode, not one per Critical reading 2ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > resolves only after enough calm readings in a row 1ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > does not resolve while the patient is still at Warning 1ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > starts the Normal count again after a Warning 0ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > restarts the calm count when the patient is Critical again 1ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > does not treat a sensor dropout as recovery 0ms
+ ✓ src/lib/vitals/alerts.test.ts > processReading (R4 alerts) > raises a new alert for a new episode after the last one resolved 1ms
+ ✓ src/lib/vitals/alerts.test.ts > dueForEscalation > escalates an open alert nobody acknowledged in time 1ms
+ ✓ src/lib/vitals/alerts.test.ts > dueForEscalation > never escalates acknowledged, resolved, already escalated or historical alerts 1ms
+ ✓ src/lib/vitals/alerts.test.ts > carryOverOpen > brings alerts still open at sign-in forward so they notify and can escalate 1ms
+ ✓ src/lib/api/api.test.ts > converting API answers for the dashboard > maps a patient's risk level and fields 5ms
+ ✓ src/lib/api/api.test.ts > converting API answers for the dashboard > keeps the model's verdict, its confidence and the rule's points 4ms
+ ✓ src/lib/api/api.test.ts > converting API answers for the dashboard > files rejected vitals under the dashboard's names 2ms
+ ✓ src/lib/api/api.test.ts > converting API answers for the dashboard > round-trips a patient's custom thresholds 1ms
+ ✓ src/lib/api/api.test.ts > converting API answers for the dashboard > turns an API alert into the dashboard's alert, worst vital first 1ms
+ ✓ src/lib/api/api.test.ts > noticing alert changes between polls > raises a new open alert once 1ms
+ ✓ src/lib/api/api.test.ts > noticing alert changes between polls > does not raise an alert that is already acknowledged 1ms
+ ✓ src/lib/api/api.test.ts > noticing alert changes between polls > reports escalation and resolution 1ms
+ ✓ src/lib/api/api.test.ts > folding polled readings into a patient's feed > makes the newest reading the latest and keeps history in time order 1ms
+ ✓ src/lib/api/api.test.ts > folding polled readings into a patient's feed > files a late reading in history without replacing the latest 1ms
+ ✓ src/lib/api/api.test.ts > folding polled readings into a patient's feed > ignores a reading it already has 0ms
+ ✓ src/lib/api/api.test.ts > folding polled readings into a patient's feed > takes the server's counts and receipt time, shifted to this browser's clock 1ms
+ ✓ src/lib/api/api.test.ts > explaining a verdict > says when a red flag decided, and what the model alone thought 1ms
+ ✓ src/lib/api/api.test.ts > explaining a verdict > gives the chance of Critical and the alert threshold 0ms
+ ✓ src/lib/api/api.test.ts > explaining a verdict > stays quiet for the browser's own rule 0ms
+ ✓ src/lib/api/api.test.ts > explaining a verdict > notes a reading delivered long after it was taken 0ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > drops out each sensor about 2% of the time 46ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > makes higher-risk patients unwell more often 88ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > keeps a patient unwell for a whole deterioration spell 2ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > matches the notebook's distribution when no severity is given 7ms
+ ✓ src/lib/vitals/simulator.test.ts > generateReading > produces all three statuses, with Critical the rarest 34ms
+ ✓ src/lib/vitals/deterioration.test.ts > deterioration spells > last as long as configured 14ms
+ ✓ src/lib/vitals/deterioration.test.ts > deterioration spells > build up gradually, hold at the peak, then ease off 1ms
+ ✓ src/lib/vitals/deterioration.test.ts > deterioration spells > keep each vital moving in one direction for the whole spell 1ms
+ ✓ src/lib/vitals/deterioration.test.ts > deterioration spells > are rare, and rarer for lower-risk patients 45ms
+ ✓ src/lib/vitals/deterioration.test.ts > deterioration spells > extend a running spell without changing its direction or restarting the build-up 2ms
+ ✓ src/lib/vitals/deterioration.test.ts > deterioration spells > start a fresh spell when the patient is stable 1ms
+ ✓ src/lib/vitals/deterioration.test.ts > deterioration spells > shift every vital the same way for the whole spell 2ms
+ ✓ src/lib/vitals/deterioration.test.ts > deterioration spells > report no severity while a patient is stable 0ms
+ ✓ src/lib/vitals/deterioration.test.ts > calm simulation > keeps a stable patient Normal almost all the time 187ms
+ ✓ src/lib/vitals/deterioration.test.ts > calm simulation > turns Critical during a spell at its peak 8ms
+
+ Test Files  8 passed (8)
+      Tests  129 passed (129)
+   Start at  20:50:44
+   Duration  825ms (tests 61%, import 19%, transform 12%, worker 8%)
+
