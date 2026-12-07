@@ -3,7 +3,7 @@
 Write the tests **before** you build each part, then fill in the results with screenshots. Every requirement in `requirements-checklist.md` should have at least one test. This becomes your test evidence for the report.
 
 Status on 6 December 2026: **all 27 test cases have been run.** 26 pass; T17 is a finding, recorded as a limitation.
-- **Dashboard:** `npm test` in `dashboard/` (Vitest) passes **129 of 129** (8 files), including 16 tests of how API answers become what the dashboard shows. Full output: `docs/results/test-output/vitest.txt`.
+- **Dashboard:** `npm test` in `dashboard/` (Vitest) passes **131 of 131** (8 files), including 16 tests of how API answers become what the dashboard shows. Full output: `docs/results/test-output/vitest.txt`.
 - **Python:** `pytest` in the project folder passes **129 of 129**. This covers rules, NEWS2, cleaning, the simulator and live feed, faults, history features, the model and alert helpers, the starter's saved-model tests, and **29 API tests** that run the real application, with the real model, against a fresh database. Full output: `docs/results/test-output/pytest.txt`.
 - "Live" results come from running the broker, the API and 60 simulated wearables together (ADR 4). T12 and T27 were run with all four containers (`docs/results/containers.md`).
 - Test names in quotes are the automatic tests.

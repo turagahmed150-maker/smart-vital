@@ -11,7 +11,7 @@ The notebooks write their results here, for example `first_model.md` from notebo
 | `confusion_matrices.png`, `confusion_chosen_model.png` | Confusion matrices for every approach, and for the final decision | T2 |
 | `feature_importance.png` | Which inputs the chosen model relies on most | T2 |
 | `containers.md` | The whole system in four containers, and the API outage test with Mosquitto | T12, T27 |
-| `test-output/pytest.txt`, `test-output/vitest.txt` | Full output of the 129 Python and 129 dashboard tests (6 Dec 2026) | All |
+| `test-output/pytest.txt`, `test-output/vitest.txt` | Full output of the 129 Python and 131 dashboard tests (6 and 7 Dec 2026) | All |
 | `screenshots/01-login.png` | Sign-in page | T23 |
 | `screenshots/02-caseload.png` | A clinician's 20 patients by risk group, from the API | T24 |
 | `screenshots/03-not-your-patient.png` | Another clinician's patient refused | T4 |

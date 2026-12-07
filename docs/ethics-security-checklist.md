@@ -86,7 +86,7 @@ STRIDE stands for spoofing, tampering, repudiation, information disclosure, deni
   - The edge buffer handles short outages, and the dashboard shows Delayed or Offline instead of a false "all clear". A patient in an area with poor signal would still often be Offline, and the system cannot see them then.
   - A real service would need devices with their own mobile connection (no smartphone needed), a phone call when a feed is offline for a long time, and a non-digital route for patients who cannot or will not use a wearable.
   - Patients would also need to give informed consent and be able to stop at any time.
-- [ ] **Have I declared where and how I used AI tools?** To be written by the student in the README's "Use of AI tools" section, following the university's rules.
+- [x] **Have I declared where and how I used AI tools?** Yes: the README's "Use of AI tools" section and Appendix D of the report, following the university's rules.
 
 ## References for this section
 - *Data Protection Act 2018*, c. 12. London: The Stationery Office.

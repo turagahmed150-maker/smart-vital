@@ -52,7 +52,7 @@ Start the backend first (below), and copy `dashboard/.env.example` to `dashboard
 
 ```bash
 cd dashboard
-npm test         # 129 unit tests (Vitest)
+npm test         # 131 unit tests (Vitest)
 ```
 
 ### The simulator, model and tests (Python)
@@ -109,17 +109,19 @@ I used an AI coding assistant, **Claude Code (Anthropic)**, running in Visual St
   - the Python and dashboard tests;
   - the Dockerfiles and Docker Compose set-up;
   - the clinician dashboard and its connection to the API.
+- **Design and late fixes:** audited the dashboard against a design checklist and redesigned it, recording the direction in `dashboard/DESIGN.md`; fixed the history chart so it no longer joins readings across a gap in the feed; added the 30 min / All range switch.
 - **Running the system:** ran the tests, the end-to-end measurements and the container tests, and captured the screenshots in `docs/results/`.
 - **Documents:** drafted the written documents:
   - the requirements checklist, test plan, assumptions log, ADRs and data card;
   - the ethics and security checklist, the design plan write-up and the presentation plan;
   - the technical report, including the reflection in section 8, drafted from the record of the project;
-  - the slide deck.
+  - the slide deck (`docs/report/Smart-Vitals-presentation.pptx`), built from screenshots of the running dashboard.
 
 **What I did**
 - **Brief:** chose how to interpret the brief, and set the requirements and the rules the work had to follow.
 - **Decisions:** chose between the options the assistant presented. The decisions and the evidence behind them are recorded in the architecture decision records (`docs/adr/`).
 - **Review:** previewed and approved each phase before it was committed.
+- **Testing by hand:** used the running dashboard myself and reported problems, such as the history chart drawing a line across a gap in the readings, which the assistant then fixed.
 
 **How the work was checked.** I did not take the assistant's output on trust:
 - Every result in the report comes from the code in the repository and can be reproduced from it.
