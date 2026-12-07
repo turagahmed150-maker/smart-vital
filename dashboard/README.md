@@ -116,7 +116,7 @@ src/
 │   ├── shell/           sidebar, top bar
 │   ├── thresholds/      threshold dialog and sliders
 │   ├── ui/              button, tile, status badge, text field
-│   └── vitals/          vital tiles, sparkline, feed indicator
+│   └── vitals/          vital tiles, sparkline, model verdict, pause control
 ├── hooks/               shared React hooks
 ├── lib/
 │   ├── auth/            mock sign-in

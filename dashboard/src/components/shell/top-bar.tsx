@@ -2,7 +2,7 @@ import { AlertBell } from "@/components/alerts/alert-bell";
 import { Brand } from "@/components/shell/brand";
 import { UserMenu } from "@/components/shell/user-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { FeedIndicator } from "@/components/vitals/feed-indicator";
+import { FeedControl } from "@/components/vitals/feed-control";
 
 export function TopBar() {
   return (
@@ -14,7 +14,7 @@ export function TopBar() {
         </p>
       </div>
       <div className="flex items-center gap-2 sm:gap-3">
-        <FeedIndicator />
+        <FeedControl />
         <AlertBell />
         <ThemeToggle />
         <UserMenu />
