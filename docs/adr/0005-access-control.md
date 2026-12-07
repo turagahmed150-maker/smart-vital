@@ -9,7 +9,7 @@ R5 requires patient data to be stored securely and access-controlled: clinicians
 ## Options considered
 - JSON Web Tokens, which are signed and need no server lookup, against random tokens stored on the server, which need a lookup but can be revoked.
 - Password hashing: bcrypt or argon2, which add a dependency, against scrypt from Python's standard library.
-- For a patient who is not yours: answer 404 for a patient who does not exist and 403 for someone else's, or answer the same for both.
+- For a patient not assigned to the signed-in clinician: answer 404 for a patient who does not exist and 403 for someone else's, or answer the same for both.
 
 ## Decision
 - **Sign-in:** `POST /auth/login` checks the password against a **scrypt** hash with a random salt per clinician (`app/security.py`). A wrong password and an unknown email get the same answer, and an unknown email still runs a dummy hash, so the response does not reveal which accounts exist.

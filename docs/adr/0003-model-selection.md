@@ -8,7 +8,7 @@ The first model (ADR 1) found 84.7% of Critical readings in unseen patients, bel
 
 ## Options considered
 All tested in `notebooks/02_model_comparison.ipynb` on the same 48 unseen patients as ADR 1, and with five-fold cross-validation across all 240 patients:
-- Baselines: always "Normal"; the points rule on the wearable's reading (what the dashboard does today); NEWS2 from the 4 of its 7 parameters we measure (Royal College of Physicians, 2017)
+- Baselines: always "Normal"; the points rule on the wearable's reading (what the dashboard does today); NEWS2 from the 4 of its 7 parameters the wearables measure (Royal College of Physicians, 2017)
 - A: logistic regression on the latest reading
 - B: random forest on the latest reading (ADR 1)
 - C: random forest on the latest reading plus recent history (`src/features.py`)

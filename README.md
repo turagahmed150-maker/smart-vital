@@ -23,7 +23,7 @@ Readings come from simulated wearables on the patient side (the edge) and travel
 See [`docs/requirements-checklist.md`](docs/requirements-checklist.md): each requirement, where it is implemented, and the test that proves it. The test cases and their results are in [`docs/test-plan.md`](docs/test-plan.md).
 
 ## Data
-Simulated by our own code (`simulator/`): 240 patients whose risk group comes from their chronic conditions and history, one reading a minute for 3 hours, with deterioration episodes, sensor noise, dropouts and impossible values built in. How the readings and labels are made: [`data/DATA_CARD.md`](data/DATA_CARD.md). No real patient data is used.
+Simulated by my own code (`simulator/`): 240 patients whose risk group comes from their chronic conditions and history, one reading a minute for 3 hours, with deterioration episodes, sensor noise, dropouts and impossible values built in. How the readings and labels are made: [`data/DATA_CARD.md`](data/DATA_CARD.md). No real patient data is used.
 
 ## Model and results
 Gradient boosting on the latest reading plus the patient's recent readings, answering Critical at 20% certainty, with a NEWS2-style safety net: any single vital scoring 3 points makes the reading Critical at once (ADR 3). Tested on 48 patients no model saw:

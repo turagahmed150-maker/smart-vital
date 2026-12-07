@@ -1,10 +1,10 @@
 # Comparing approaches (Output 1, LO1)
 
-The brief asks us to *critically evaluate at least two approaches and justify the choice against the alternatives*. Evidence comes first from our own measurements, then from published sources (Harvard references in `docs/report/references.md`).
+The brief asks me to *critically evaluate at least two approaches and justify the choice against the alternatives*. Evidence comes first from my own measurements, then from published sources (Harvard references in `docs/report/references.md`).
 
 ## Comparison 1: which model?
 
-Measured in `notebooks/02_model_comparison.ipynb` on our simulated data (`data/DATA_CARD.md`): recall and false alarms are the mean of five-fold cross-validation across 240 patients; size and speed are for one saved model and one reading on a laptop. Full results: `docs/results/model_comparison.md`.
+Measured in `notebooks/02_model_comparison.ipynb` on my simulated data (`data/DATA_CARD.md`): recall and false alarms are the mean of five-fold cross-validation across 240 patients; size and speed are for one saved model and one reading on a laptop. Full results: `docs/results/model_comparison.md`.
 
 | Criterion | Baseline: points rule on the reading | A: logistic regression | B: random forest | C: random forest + history | D: gradient boosting + history |
 |---|---|---|---|---|---|
@@ -18,21 +18,21 @@ Measured in `notebooks/02_model_comparison.ipynb` on our simulated data (`data/D
 **Decision and justification:** model **D**, gradient boosting on the latest reading plus the patient's recent readings, with a Critical threshold of 0.2 and a red-flag safety net (ADR 3).
 - It matches or beats the alternatives on the main measure and has the best macro F1, the fewest false alarms and the steadiest results across patient folds.
 - The recent-history features help most where the brief is strictest: when a sensor drops out, the final decision still finds 85% of Critical readings, against 65% for the rule (R9).
-- A lower threshold for Critical reflects MedLink's priorities: a missed Critical is a missed alert, so we accept a few more false alarms (0.073 per 100 Normal readings, far below the target of 1) to raise recall from 0.847 to 0.896.
+- A lower threshold for Critical reflects MedLink's priorities: a missed Critical is a missed alert, so I accept a few more false alarms (0.073 per 100 Normal readings, far below the target of 1) to raise recall from 0.847 to 0.896.
 - Smoothing over recent readings made the model one or two readings late on a sudden crash in a single vital. A NEWS2-style red flag (any vital scoring 3 points is Critical at once) closes that gap and lifts recall to 0.904 with no extra false alarms per 100 Normal readings: the model can add alerts the rule would miss, but never overrule the rule's red flags.
 - It is about 30 times smaller and 8 times faster than the random forest, so it could also run on a phone or gateway.
 
-**Critical points against our own choice:**
+**Critical points against my own choice:**
 - Because the labels are made by the points rule, the rule itself is a strong baseline. At the alert level the rule and the final decision both caught all 52 true Critical episodes in the test patients; the final decision alerted sooner (0.23 against 0.46 readings) but raised a few more false alerts (1.33 against 1.00 per patient-day). The model's advantage is real but narrow, and it lies mainly in noisy or incomplete readings.
 - The rule is fully explainable and the model is not, so the dashboard should keep showing which vitals were out of range next to the model's verdict.
-- NEWS2 scored lowest here only because it is a different score: it scores more bands and needs three parameters we do not measure (respiration rate, consciousness, supplemental oxygen). In real use, NEWS2 (Royal College of Physicians, 2017) is the clinical standard any model would have to beat.
-- Ensembles of decision trees such as random forests (Breiman, 2001) and gradient boosting (Friedman, 2001; Ke et al., 2017) are the usual strong choice for tabular data like ours. A neural network was not tried: with 29 features and 35,000 rows it would add complexity without a clear gain.
+- NEWS2 scored lowest here only because it is a different score: it scores more bands and needs three parameters the wearables do not measure (respiration rate, consciousness, supplemental oxygen). In real use, NEWS2 (Royal College of Physicians, 2017) is the clinical standard any model would have to beat.
+- Ensembles of decision trees such as random forests (Breiman, 2001) and gradient boosting (Friedman, 2001; Ke et al., 2017) are the usual strong choice for tabular data like mine. A neural network was not tried: with 29 features and 35,000 rows it would add complexity without a clear gain.
 
 ## Comparison 2: where does the processing happen?
 
 Measured with the running system: a local MQTT broker, the API and 60 simulated wearables (`simulator/publish.py`), one reading per patient every 3 seconds (ADR 4).
 
-| Criterion | Edge (wearable or phone) | Cloud | Split (our design) |
+| Criterion | Edge (wearable or phone) | Cloud | Split (my design) |
 |---|---|---|---|
 | Time from a reading to a decision | Instant on the device, but the clinician still has to be told over the network | Median **0.7 s**, 95th percentile **1.3 s** from the reading being taken to it being classified and stored (MQTT, ingest and model; the model itself takes under 4 ms) | The device warns at once; the cloud classifies with history within about a second and alerts the clinician |
 | Works when the network drops (R9) | Yes, but the clinician hears nothing until the link returns | No: no decisions during the outage | Yes, tested: with the broker stopped for 21 s, the devices raised **39 local warnings** and buffered their readings; on reconnection they delivered all **1,273**, and the cloud filed them at the time they were taken and opened the alert |

@@ -1,6 +1,6 @@
 # Ethics, security, privacy and sustainability checklist (Output 3, LO3)
 
-Go through this now, and again before you hand in. Each item needs a sentence in your report: what the risk is, and what your design does about it.
+I go through this list during the build and again before handing in. Each item needs a sentence in my report: what the risk is, and what my design does about it.
 
 Status on 29 November 2026. Each item below says what the risk is, what my design does about it, and where the evidence is. "Not built" marks what a real deployment would still need.
 

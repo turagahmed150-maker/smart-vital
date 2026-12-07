@@ -10,11 +10,11 @@ What forces this decision? Which requirement (R1 to R11) or limit matters?
 At least two real options.
 
 ## Decision
-What you chose.
+What I chose.
 
 ## Evidence
-Numbers from your notebooks, tests or measurements, and published sources.
+Numbers from my notebooks, tests or measurements, and published sources.
 
 ## Consequences
 - **Better:** what improves.
-- **Worse:** what gets worse or harder, and how you will manage it.
+- **Worse:** what gets worse or harder, and how I will manage it.

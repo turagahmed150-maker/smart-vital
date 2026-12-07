@@ -4,7 +4,7 @@
 
 The plan pitched in Week 7, written up on 6 December from the decisions recorded in the ADRs. Short answers; each one points to where the decision is justified in full.
 
-## 1. Your two comparisons (Output 1)
+## 1. My two comparisons (Output 1)
 - **Which model?** Five approaches on the same patients: the points rule (baseline), logistic regression, a random forest, a random forest with recent history, and gradient boosting with recent history.
 - **Where does the processing happen?** Edge, cloud, or a split between them.
 - **How I judge them:** recall for Critical on patients the model never saw, false alarms per 100 Normal readings, macro F1, recall with a vital missing, size and speed. For the processing question: time from reading to decision, behaviour in an outage, and privacy.
@@ -17,7 +17,7 @@ The plan pitched in Week 7, written up on 6 December from the decisions recorded
 - **Problems built in for R9:** dropouts, impossible values, duplicates, late messages and stalled sensors, all switched on in the live feed.
 - Details: `data/DATA_CARD.md`.
 
-## 3. Your model (R3, Output 4)
+## 3. My model (R3, Output 4)
 - **Inputs (29 features):**
   - risk group and diabetes status;
   - the six latest vitals;

@@ -1,6 +1,6 @@
 # Assumptions log
 
-The brief: *"You are free to make reasonable assumptions ... All assumptions must be clearly stated in your report."* Add each one as you make it.
+The brief: *"You are free to make reasonable assumptions ... All assumptions must be clearly stated in your report."* I add each one as I make it.
 
 | ID | Assumption | Why it is reasonable | What changes if it is wrong |
 |---|---|---|---|

@@ -22,7 +22,7 @@ npm run dev
 
 `.env.local` holds `SMARTVITALS_API_URL=http://127.0.0.1:8000`; start the broker, API and simulator first (`app/README.md`). Leave `.env.local` out for demonstration mode. Restart `npm run dev` after changing it: the mode is fixed when the server starts.
 
-Open http://localhost:3000 for the landing page, which explains the system with a scroll-driven 3D story. Choose **Sign in** and use a demo account. The login screen lists them and fills the form for you. The dashboard itself is at `/dashboard`.
+Open http://localhost:3000 for the landing page, which explains the system with a scroll-driven 3D story. Choose **Sign in** and use a demo account. The login screen lists them and fills in the form. The dashboard itself is at `/dashboard`.
 
 | Clinician | Email | Passcode |
 |---|---|---|
@@ -101,7 +101,7 @@ The live feed is designed to look like a real caseload, where most patients are 
 
 The **Simulate deterioration** button on a patient page starts a 90-second deterioration on demand. It is a demonstration control, not a clinical feature.
 
-The settings are in `lib/vitals/deterioration.ts` (`SCENARIO`). Called without options, `generateReading` still uses the notebook's original formulas and rates, which is what you would use to produce training data.
+The settings are in `lib/vitals/deterioration.ts` (`SCENARIO`). Called without options, `generateReading` still uses the notebook's original formulas and rates, which is the version to use for producing training data.
 
 ## How it is organised
 

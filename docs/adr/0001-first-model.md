@@ -15,7 +15,7 @@ The model must classify each reading as Normal, Warning or Critical (R3). A miss
 The random forest (100 trees, balanced class weights, median imputation for dropouts), trained on the latest reading's eight number columns: risk level, diabetes status and the six vital signs. It is saved as `models/first_model.joblib` with `models/first_model.json`.
 
 ## Evidence
-`notebooks/01_first_model.ipynb` on our own simulated data (`data/smart_vitals_readings.csv`, 43,200 readings from 240 patients), tested on 8,640 readings from **48 patients the model never saw** (`docs/results/first_model.md`):
+`notebooks/01_first_model.ipynb` on my own simulated data (`data/smart_vitals_readings.csv`, 43,200 readings from 240 patients), tested on 8,640 readings from **48 patients the model never saw** (`docs/results/first_model.md`):
 
 | Measure | Baseline | Random forest |
 |---|---|---|
@@ -26,7 +26,7 @@ The random forest (100 trees, balanced class weights, median imputation for drop
 
 - The forest found 739 of the 872 Critical readings and **missed 133** (55 called Normal, 78 called Warning).
 - It called **6 of the 6,828 Normal readings Critical** (0.09 false alarms per 100 Normal readings).
-- The notebook's straight-line worked example (on the course demo data) found only 0.75 of Critical readings with balanced accuracy 0.63, and on our data a logistic regression reaches 0.72 in cross-validation (ADR 3): a vital can be dangerous when too high *or* too low, which a straight line cannot express.
+- The notebook's straight-line worked example (on the course demo data) found only 0.75 of Critical readings with balanced accuracy 0.63, and on my data a logistic regression reaches 0.72 in cross-validation (ADR 3): a vital can be dangerous when too high *or* too low, which a straight line cannot express.
 - The forest beats the baseline clearly but **misses the 0.90 target**.
 
 ![Confusion matrices](../results/confusion_matrices.png)

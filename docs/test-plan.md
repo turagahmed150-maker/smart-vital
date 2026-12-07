@@ -1,6 +1,6 @@
 # Test plan (Output 4)
 
-Write the tests **before** you build each part, then fill in the results with screenshots. Every requirement in `requirements-checklist.md` should have at least one test. This becomes your test evidence for the report.
+I planned to write the tests **before** building each part, then fill in the results with screenshots. Every requirement in `requirements-checklist.md` has at least one test. This is my test evidence for the report.
 
 Status on 6 December 2026: **all 27 test cases have been run.** 26 pass; T17 is a finding, recorded as a limitation.
 - **Dashboard:** `npm test` in `dashboard/` (Vitest) passes **131 of 131** (8 files), including 16 tests of how API answers become what the dashboard shows. Full output: `docs/results/test-output/vitest.txt`.

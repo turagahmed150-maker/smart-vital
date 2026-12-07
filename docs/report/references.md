@@ -1,6 +1,6 @@
 # References (Harvard)
 
-Add each source as you use it, and cite it in the text as (Author, year). Check the edition you actually read.
+I add each source as I use it, cite it in the text as (Author, year), and check it against the edition I actually read.
 
 **Book:** Kleppmann, M. (2017) *Designing data-intensive applications*. Sebastopol, CA: O'Reilly Media.
 

@@ -23,13 +23,13 @@ Then open **http://localhost:8000/docs**: interactive documentation for every en
 |---|---|---|
 | `POST /auth/login`, `POST /auth/logout`, `GET /me` | Sign in and out; returns an 8-hour token | R5 |
 | `GET /patients` | The signed-in clinician's patients, highest risk first, with the latest reading, status, feed state (live, delayed, offline) and open alert | R1, R5 |
-| `GET /patients/{id}` | One patient; 403 if not yours | R5 |
+| `GET /patients/{id}` | One patient; 403 if not assigned to the signed-in clinician | R5 |
 | `GET /patients/{id}/readings` | The reading history in time order, with each reading's status, the model's probabilities and the vitals that scored | R6, R8 |
 | `GET /patients/{id}/alerts`, `GET /alerts?state=open` | Alert history and open alerts | R4, R6 |
 | `POST /alerts/{id}/acknowledge` | Records who acknowledged it and when | R4 |
 | `GET`, `PUT`, `DELETE /patients/{id}/thresholds` | Per-patient alert thresholds, with an audit trail | R10 |
-| `GET /feed/recent?per_patient=200` | Each of your patients' latest readings and a cursor, so the dashboard can start | R2, R6 |
-| `GET /feed?after=<cursor>` | New readings for your patients since the cursor, the open alerts, and each patient's feed state and counts of duplicates, late and rejected readings (polled every second by the dashboard) | R2, R9 |
+| `GET /feed/recent?per_patient=200` | The latest readings for each of the signed-in clinician's patients, and a cursor, so the dashboard can start | R2, R6 |
+| `GET /feed?after=<cursor>` | New readings for the signed-in clinician's patients since the cursor, the open alerts, and each patient's feed state and counts of duplicates, late and rejected readings (polled every second by the dashboard) | R2, R9 |
 | `POST /patients/{id}/deteriorate` | Demo only: tells the patient's simulated device to deteriorate | |
 | `POST /readings` | Ingest a reading over HTTP (needs `X-Device-Key`) | R2 |
 | `GET /health` | Model loaded, broker connected, message counts | |
