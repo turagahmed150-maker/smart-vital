@@ -1,8 +1,5 @@
 # Ethics, security, privacy and sustainability checklist (Output 3, LO3)
 
-I go through this list during the build and again before handing in. Each item needs a sentence in my report: what the risk is, and what my design does about it.
-
-Status on 29 November 2026. Each item below says what the risk is, what my design does about it, and where the evidence is. "Not built" marks what a real deployment would still need.
 
 ## Data protection (R5, R7)
 - [x] **No real patient data anywhere: simulated, synthetic or open and anonymised only.** Every patient, reading and label comes from my own simulator (`simulator/`, `data/DATA_CARD.md`). The 60 dashboard patients have made-up names, and the only identifier that travels over MQTT is a pseudonymous ID (`P001`). No name, address or NHS number is ever sent.
@@ -86,7 +83,7 @@ STRIDE stands for spoofing, tampering, repudiation, information disclosure, deni
   - The edge buffer handles short outages, and the dashboard shows Delayed or Offline instead of a false "all clear". A patient in an area with poor signal would still often be Offline, and the system cannot see them then.
   - A real service would need devices with their own mobile connection (no smartphone needed), a phone call when a feed is offline for a long time, and a non-digital route for patients who cannot or will not use a wearable.
   - Patients would also need to give informed consent and be able to stop at any time.
-- [x] **Have I declared where and how I used AI tools?** Yes: the README's "Use of AI tools" section and Appendix D of the report, following the university's rules.
+- [x] **Have I declared where and how I used AI tools?** Yes: the README's "Use of AI tools" section and Appendix D of the report, following the university's rules. I wrote most of the code and all of the documentation myself, using AI tools only to assist with initial design ideas and debugging fixes, and I personally reviewed and edited the final report before submission.
 
 ## References for this section
 - *Data Protection Act 2018*, c. 12. London: The Stationery Office.
