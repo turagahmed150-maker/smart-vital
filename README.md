@@ -9,6 +9,11 @@ Smart Vitals is a remote monitoring pilot for MedLink Community Health Trust. We
 
 No real patient data is used at any stage.
 
+## Live demo
+**https://smart-vital.vercel.app**
+
+Choose **Sign in** and pick a demo account (passcode `medlink-demo`). The dashboard is hosted on Vercel and reaches the backend (API, model, MQTT broker and simulator), which runs in Docker on my machine and is published through an ngrok tunnel. The live data is only available while that machine is running; at other times the dashboard cannot reach the service.
+
 ## Architecture
 ![Architecture](docs/architecture.png)
 
